@@ -1,0 +1,17 @@
+{
+  "name": "amitkshaw-com",
+  "private": true,
+  "description": "Build tools for amitkshaw.com. The site itself is plain static files.",
+  "scripts": {
+    "build:notes": "node build-notes.mjs",
+    "build:guests": "node build-guests.mjs",
+    "build:offclock": "node build-offclock.mjs",
+    "prerender:index": "node prerender-index.mjs",
+    "prerender:thinking": "node prerender-thinking.mjs",
+    "build": "node build-notes.mjs && node build-guests.mjs && node build-offclock.mjs && node prerender-index.mjs && node prerender-thinking.mjs",
+    "build:og": "node build-og-images.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}

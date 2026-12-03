@@ -1,0 +1,119 @@
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 220ms ease;
+}
+
+.contact-channel:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.contact-channel-index {
+  display: inline-block;
+  width: 2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.contact-channel-title {
+  display: inline-block;
+  margin-right: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  transition: color 220ms ease;
+}
+
+.contact-channel-description {
+  display: block;
+  margin-left: 2rem;
+  margin-top: 0.25rem;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.contact-channel-arrow {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--muted);
+  transition:
+    transform 220ms ease,
+    color 220ms ease;
+}
+
+.contact-channel:hover .contact-channel-title,
+.contact-channel:hover .contact-channel-arrow {
+  color: var(--accent);
+}
+
+.contact-channel:hover .contact-channel-arrow {
+  transform: translate(3px, -3px);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.site-footer-logo {
+  color: var(--dark-muted);
+  transition: color 220ms ease;
+}
+
+.site-footer-logo:hover {
+  color: var(--accent);
+}
+
+.footer-label {
+  margin-bottom: 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  width: fit-content;
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}

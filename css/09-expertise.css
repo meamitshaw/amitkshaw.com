@@ -1,0 +1,785 @@
+/* =========================================================
+   EXPERTISE
+   Editorial / Architectural Treatment
+   ========================================================= */
+
+.expertise-section {
+  position: relative;
+  background: var(--surface-dark);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.expertise-header {
+  position: relative;
+}
+
+.expertise-eyebrow {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  line-height: 1;
+
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  color: var(--muted);
+}
+
+
+.expertise-title {
+  margin: 0;
+
+  max-width: 850px;
+
+  font-family: var(--font-display, serif);
+  font-size: clamp(2.7rem, 6vw, 4.7rem);
+  font-weight: 400;
+
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+
+  color: var(--ink);
+}
+
+
+.expertise-title span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+
+.expertise-intro {
+  margin-top: 28px;
+
+  max-width: 760px;
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   FOUR ARCHITECTURAL LAYERS
+   ========================================================= */
+
+.expertise-layers {
+  position: relative;
+
+  border-top: 1px solid var(--line);
+}
+
+
+/*
+  Each layer is deliberately NOT a card.
+
+  The border creates a continuous architectural
+  structure running through the entire section.
+*/
+
+.expertise-layer {
+  display: grid;
+
+  grid-template-columns: 72px minmax(0, 1fr);
+
+  border-bottom: 1px solid var(--line);
+
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+
+/* =========================================================
+   NUMBER
+   ========================================================= */
+
+.expertise-layer-number {
+  padding-top: 34px;
+
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1;
+
+  letter-spacing: 0.14em;
+
+  color: var(--muted-light);
+
+  transition:
+    color 300ms ease,
+    transform 300ms ease;
+}
+
+
+/* =========================================================
+   LAYER CONTENT
+   ========================================================= */
+
+.expertise-layer-content {
+  padding: 34px 0 38px;
+}
+
+
+/* =========================================================
+   LAYER HEADER
+   ========================================================= */
+
+.expertise-layer-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+
+.expertise-layer-kicker {
+  margin-bottom: 9px;
+
+  font-family: var(--font-mono, monospace);
+
+  font-size: 9px;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+
+  color: var(--accent);
+}
+
+
+.expertise-layer-title {
+  margin: 0;
+
+  max-width: 720px;
+
+  font-family: var(--font-display, serif);
+
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+
+  color: var(--ink);
+}
+
+
+/* =========================================================
+   LAYER BODY
+   ========================================================= */
+
+.expertise-layer-body {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+
+  gap: 60px;
+
+  margin-top: 27px;
+}
+
+
+/* =========================================================
+   CAPABILITIES
+   ========================================================= */
+
+.expertise-capabilities {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 0;
+
+  max-width: 760px;
+}
+
+
+.expertise-capabilities span {
+  position: relative;
+
+  margin-right: 24px;
+  margin-bottom: 8px;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: var(--muted);
+}
+
+
+/*
+  Small editorial separators.
+
+  Example:
+
+  Lead-to-Cash · Offer & product modeling ·
+  Subscription / usage models
+*/
+
+.expertise-capabilities span:not(:last-child)::after {
+  content: "·";
+
+  position: absolute;
+
+  right: -15px;
+
+  color: var(--accent);
+}
+
+
+/* =========================================================
+   TECHNICAL DEPTH
+   ========================================================= */
+
+.expertise-technology {
+  padding-left: 24px;
+
+  border-left: 1px solid var(--line);
+}
+
+
+.expertise-technology-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-family: var(--font-mono, monospace);
+
+  font-size: 8px;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+
+  color: var(--muted-light);
+}
+
+
+.expertise-technology-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px 14px;
+}
+
+
+.expertise-technology-list span {
+  font-family: var(--font-mono, monospace);
+
+  font-size: 9px;
+  line-height: 1.5;
+
+  letter-spacing: 0.04em;
+
+  color: var(--ink);
+
+  transition: color 250ms ease;
+}
+
+
+.expertise-technology-list span:not(:last-child)::after {
+  content: "·";
+
+  margin-left: 14px;
+
+  color: var(--accent);
+}
+
+
+/* =========================================================
+   LAYER INTERACTION
+   ========================================================= */
+
+.expertise-layer:hover {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+
+.expertise-layer:hover .expertise-layer-number {
+  color: var(--accent);
+
+  transform: translateX(3px);
+}
+
+
+.expertise-layer:hover .expertise-technology-list span {
+  color: var(--ink);
+}
+
+
+/* =========================================================
+   ARCHITECTURAL DEPTH
+   ========================================================= */
+
+.expertise-depth {
+  display: grid;
+
+  grid-template-columns: 220px minmax(0, 1fr);
+
+  gap: 50px;
+
+  padding: 32px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+
+.expertise-depth-label {
+  padding-top: 2px;
+
+  font-family: var(--font-mono, monospace);
+
+  font-size: 9px;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  color: var(--muted-light);
+}
+
+
+.expertise-depth-content {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 8px 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  color: var(--muted);
+}
+
+
+.expertise-depth-content span {
+  display: inline-flex;
+
+  align-items: center;
+}
+
+
+.expertise-depth-content span:not(:last-child)::after {
+  content: "·";
+
+  margin: 0 12px;
+
+  color: var(--accent);
+}
+
+
+/* =========================================================
+   FINANCE-FIRST CLOSING
+   ========================================================= */
+
+.expertise-closing {
+margin-top: 7rem;
+padding-bottom: 1rem;
+}
+
+/*
+A full-width rule separates the operational
+architecture above from the closing thesis.
+*/
+
+.expertise-closing-rule {
+width: 100%;
+height: 1px;
+
+margin-bottom: 3.5rem;
+
+background: var(--line);
+}
+
+.expertise-closing-inner {
+display: grid;
+
+grid-template-columns:
+minmax(180px, 0.32fr)
+minmax(0, 1fr);
+
+gap: 4rem;
+
+align-items: start;
+}
+
+/* Label */
+
+.expertise-closing-label {
+padding-top: 0.65rem;
+
+font-family: var(--font-mono, monospace);
+
+font-size: 9px;
+line-height: 1;
+font-weight: 500;
+
+text-transform: uppercase;
+letter-spacing: 0.16em;
+
+color: var(--muted);
+}
+
+
+/* Content */
+
+.expertise-closing-content {
+max-width: 850px;
+}
+
+.expertise-closing-title {
+margin: 0;
+
+max-width: 780px;
+
+font-family: var(--font-display, serif);
+
+font-size: clamp(2.4rem, 4vw, 4.2rem);
+font-weight: 400;
+
+line-height: 1.02;
+letter-spacing: -0.035em;
+
+color: var(--ink);
+}
+
+.expertise-closing-title span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.expertise-closing-statement {
+max-width: 720px;
+
+margin: 2rem 0 0;
+
+font-size: 1rem;
+line-height: 1.8;
+
+color: var(--muted);
+}
+
+.expertise-closing-statement span {
+  color: var(--ink);
+}
+
+
+/* =========================================================
+   LARGE DESKTOP REFINEMENT
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+  .expertise-layer-content {
+    padding-top: 38px;
+    padding-bottom: 42px;
+  }
+
+
+  .expertise-layer-number {
+    padding-top: 39px;
+  }
+
+
+  .expertise-layer-body {
+    margin-top: 30px;
+  }
+
+
+	.expertise-closing {
+	margin-top: 8rem;
+	padding-bottom: 1.5rem;
+	}
+
+	.expertise-closing-rule {
+	margin-bottom: 4rem;
+	}
+
+	.expertise-closing-inner {
+	gap: 5rem;
+	}
+
+	.expertise-closing-title {
+	max-width: 820px;
+	}
+
+	.expertise-closing-statement {
+	margin-top: 2.25rem;
+	}
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .expertise-layer {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+
+  .expertise-layer-body {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+  }
+
+
+  .expertise-technology {
+    padding-left: 0;
+    padding-top: 20px;
+
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+
+  .expertise-depth,
+  .expertise-closing {
+	margin-top: 6rem;
+	}
+
+  .expertise-closing-inner {
+	grid-template-columns:
+	170px
+	minmax(0, 1fr);
+
+    gap: 30px;
+  }
+  .expertise-closing-title {
+	font-size: clamp(2.25rem, 5vw, 3.5rem);
+	}
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  .expertise-header {
+    margin-bottom: 52px;
+  }
+
+
+  .expertise-title {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+
+    line-height: 0.98;
+  }
+
+
+  .expertise-intro {
+    margin-top: 22px;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+
+  /* -----------------------------------------
+     Layers
+     ----------------------------------------- */
+
+  .expertise-layer {
+    display: block;
+
+    padding: 26px 0;
+  }
+
+
+  .expertise-layer-number {
+    padding: 0;
+
+    margin-bottom: 16px;
+  }
+
+
+  .expertise-layer-content {
+    padding: 0;
+  }
+
+
+  .expertise-layer-kicker {
+    margin-bottom: 8px;
+  }
+
+
+  .expertise-layer-title {
+    font-size: 1.55rem;
+
+    line-height: 1.12;
+  }
+
+
+  .expertise-layer-body {
+    display: block;
+
+    margin-top: 21px;
+  }
+
+
+  /* -----------------------------------------
+     Capabilities
+     ----------------------------------------- */
+
+  .expertise-capabilities {
+    display: block;
+  }
+
+
+  .expertise-capabilities span {
+    display: inline;
+
+    margin-right: 0;
+    margin-bottom: 0;
+
+    font-size: 12px;
+  }
+
+
+  .expertise-capabilities span:not(:last-child)::after {
+    position: static;
+
+    margin: 0 7px;
+  }
+
+
+  /* -----------------------------------------
+     Technical depth
+     ----------------------------------------- */
+
+  .expertise-technology {
+    margin-top: 22px;
+
+    padding-top: 18px;
+  }
+
+
+  .expertise-technology-list {
+    gap: 6px 12px;
+  }
+
+
+  .expertise-technology-list span {
+    font-size: 8.5px;
+  }
+
+
+  .expertise-technology-list span:not(:last-child)::after {
+    margin-left: 10px;
+  }
+
+
+  /* -----------------------------------------
+     Architectural depth
+     ----------------------------------------- */
+
+  .expertise-depth {
+    display: block;
+
+    padding: 26px 0;
+  }
+
+
+  .expertise-depth-label {
+    margin-bottom: 15px;
+  }
+
+
+  .expertise-depth-content {
+    display: block;
+
+    font-size: 12px;
+  }
+
+
+  .expertise-depth-content span {
+    display: inline;
+  }
+
+
+  .expertise-depth-content span:not(:last-child)::after {
+    margin: 0 7px;
+  }
+
+
+  /* -----------------------------------------
+     Philosophy
+     ----------------------------------------- */
+
+	.expertise-closing {
+	margin-top: 5rem;
+	padding-bottom: 0;
+	}
+
+	.expertise-closing-rule {
+	margin-bottom: 2.5rem;
+	}
+
+	.expertise-closing-inner {
+	display: block;
+	}
+
+	.expertise-closing-label {
+	padding-top: 0;
+
+	margin-bottom: 1.5rem;
+
+	}
+
+	.expertise-closing-content {
+	max-width: none;
+	}
+
+	.expertise-closing-title {
+	max-width: 100%;
+
+	font-size: clamp(2.15rem, 10vw, 3rem);
+	line-height: 1.04;
+	letter-spacing: -0.03em;
+
+	}
+
+	.expertise-closing-statement {
+	max-width: 100%;
+
+	margin-top: 1.5rem;
+
+	font-size: 0.9rem;
+	line-height: 1.75;
+
+	}
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .expertise-layer,
+  .expertise-layer-number,
+  .expertise-technology-list span {
+    transition: none;
+  }
+
+}

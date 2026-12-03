@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription / BRIM Transformation | Amit Kumar Shaw</title>
+  <meta name="description" content="A subscription architecture case study: implementing SAP BRIM on S/4HANA for a major software company, connecting legacy order capture, subscription orders, billing, external tax with Vertex, withholding tax and financial operations.">
+  <meta name="author" content="Amit Kumar Shaw">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#EEF2EF">
+  <link rel="canonical" href="https://www.amitkshaw.com/cases/software-subscription-brim.html">
+
+  <!-- Google / Bing / Yandex Site Verification -->
+  <meta name="google-site-verification" content="RAnfqnGJUVRSYyk5dLMN1EYz30sf9PEhcmC2HPdIJug">
+  <meta name="msvalidate.01" content="963ef1c87bbfda62af735dc044b34f87">
+  <meta name="yandex-verification" content="18f28b733a1a954b">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Amit Kumar Shaw">
+  <meta property="og:title" content="Subscription / BRIM Transformation | Amit Kumar Shaw">
+  <meta property="og:description" content="Subscription billing on SAP BRIM and S/4HANA, with an external tax engine and withholding tax integrated from order to invoice.">
+  <meta property="og:url" content="https://www.amitkshaw.com/cases/software-subscription-brim.html">
+  <meta property="og:image" content="https://www.amitkshaw.com/assets/og-case-03.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subscription / BRIM Transformation">
+  <meta name="twitter:description" content="Subscription billing on SAP BRIM and S/4HANA with integrated tax, from order to ledger.">
+  <meta name="twitter:image" content="https://www.amitkshaw.com/assets/og-case-03.png">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Subscription / BRIM Transformation","description":"A subscription architecture case study: implementing SAP BRIM on S/4HANA for a major software company, connecting legacy order capture, subscription orders, billing, external tax with Vertex, withholding tax and financial operations.","author":{"@type":"Person","name":"Amit Kumar Shaw","url":"https://www.amitkshaw.com/"},"mainEntityOfPage":"https://www.amitkshaw.com/cases/software-subscription-brim.html","image":"https://www.amitkshaw.com/assets/og-case-03.png"}
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.amitkshaw.com/"},
+    {"@type":"ListItem","position":2,"name":"Cases","item":"https://www.amitkshaw.com/#cases"},
+    {"@type":"ListItem","position":3,"name":"Subscription / BRIM Transformation","item":"https://www.amitkshaw.com/cases/software-subscription-brim.html"}]}
+  </script>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/01-global.css">
+  <link rel="stylesheet" href="../css/02-case-study-01.css">
+  <link rel="stylesheet" href="../css/02-case-study-02.css">
+  <link rel="stylesheet" href="../css/02-case-study-03.css">
+  <script src="../js/data/cases.js" defer></script>
+  <script src="../js/non-data/case-study.js" defer></script>
+</head>
+
+<body id="top" class="case-page" data-case-id="software-subscription-brim">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="case-scroll-progress" class="case-scroll-progress" aria-hidden="true"></div>
+
+  <header class="case-site-header">
+    <div class="case-shell case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Amit Kumar Shaw, home">AMIT KUMAR SHAW</a>
+      <div class="case-nav-context">
+        <a href="../index.html#cases" class="case-nav-section">Cases</a>
+        <span class="case-nav-separator" aria-hidden="true">/</span>
+        <span class="case-nav-type" aria-current="page">Software Subscription</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="case-toc" aria-label="On this page">
+    <div class="case-shell case-toc-inner">
+      <a href="#challenge">01. Challenge</a>
+      <a href="#architecture">02. Architecture</a>
+      <a href="#design">03. Solution</a>
+      <a href="#integration">04. Integration</a>
+      <a href="#role">05. My role</a>
+      <a href="#outcomes">06. Outcomes</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="case-shell case-hero-grid">
+        <div class="case-hero-copy">
+          <p class="eyebrow animate-reveal"><span>CASE STUDY 03</span><span>SUBSCRIPTION · BRIM · TAX</span></p>
+          <p class="case-kicker animate-reveal delay-1">ENTERPRISE ARCHITECTURE · ANONYMIZED</p>
+          <h1 id="case-title" class="animate-reveal delay-1">Architecting subscription billing <em>from order to ledger.</em></h1>
+          <p class="case-lede animate-reveal delay-2">Designing the SAP BRIM architecture on S/4HANA for a major software company moving to subscription-based business models: connecting order management, subscription processes, billing, tax and financial operations, and replacing a legacy ECC billing landscape.</p>
+          <ul class="case-hero-tags animate-reveal delay-3" aria-label="Technologies">
+            <li>SAP S/4HANA</li><li>SAP BRIM</li><li>MuleSoft</li><li>Vertex</li><li>SAP FI-CA</li>
+          </ul>
+        </div>
+
+        <aside class="case-hero-aside animate-reveal delay-3" aria-label="Engagement details">
+          <div class="aside-result aside-result-word">
+            <span class="meta-label">HEADLINE RESULT</span>
+            <p><strong>Vertex</strong><span>external tax engine integrated with SAP BRIM, from order to invoice</span></p>
+          </div>
+          <dl>
+            <div><dt class="meta-label">MY ROLE</dt><dd>Solution Architect</dd></div>
+            <div><dt class="meta-label">INDUSTRY</dt><dd>Software / SaaS</dd></div>
+            <div><dt class="meta-label">PLATFORM</dt><dd>SAP S/4HANA 1909 · BRIM · Vertex · MuleSoft</dd></div>
+            <div><dt class="meta-label">SCOPE</dt><dd>Subscription · Order management · Billing · Tax · Financial integration</dd></div>
+            <div><dt class="meta-label">ENGAGEMENT</dt><dd>Release 1 of a multi-release ERP program · 2020 – 2021</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MANDATE -->
+    <section class="case-statement" aria-labelledby="mandate-title">
+      <div class="case-shell">
+        <p class="eyebrow">THE ARCHITECTURAL MANDATE</p>
+        <h2 id="mandate-title" class="reveal">Make subscription revenue <em>flow without friction.</em></h2>
+        <div class="case-statement-grid reveal">
+          <div class="case-mission">
+            <span class="meta-label">THE MISSION</span>
+            <p>Implement a scalable SAP BRIM platform on S/4HANA supporting subscription-based business models and seamless order-to-cash processing.</p>
+          </div>
+          <p>The challenge was not simply to turn on subscription billing. Orders still originated in a legacy system, products combined many attributes, tax had to be right in every jurisdiction, and every invoice had to land in the ledger consistently. The architecture had to connect all of it into one subscription-to-cash flow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CHALLENGE -->
+    <section class="case-section case-shell" id="challenge" aria-labelledby="challenge-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / THE CHALLENGE</p>
+        <h2 id="challenge-title">A legacy order engine. <em>A subscription future.</em></h2>
+        <p>Release 1 had to replace a legacy ECC billing and finance landscape with SAP BRIM while the business kept selling through its existing front-end channels.</p>
+      </div>
+      <div class="challenge-grid reveal">
+        <article class="challenge-card"><span class="challenge-number">01</span><h3>An ERP that could not support subscriptions</h3><p>The legacy ERP release was outdated and out of vendor support. It could not handle subscription scenarios for a SaaS business, and it could not cope with volume growth.</p></article>
+        <article class="challenge-card"><span class="challenge-number">02</span><h3>Many ordering systems, many rule sets</h3><p>Multiple ordering systems each carried their own logic and rules, and services and sales items could not be bundled into a single offer for a customer.</p></article>
+        <article class="challenge-card"><span class="challenge-number">03</span><h3>SKU-bound products and manual price lists</h3><p>Product design depended on a stock keeping unit for every variant, and maintaining price lists was labour-intensive.</p></article>
+        <article class="challenge-card"><span class="challenge-number">04</span><h3>Manual processes and revenue leakage</h3><p>Without a fully integrated order-to-cash process, manual steps were rigid and error-prone, and a major contributor to revenue leakage.</p></article>
+        <article class="challenge-card"><span class="challenge-number">05</span><h3>Tax and treasury</h3><p>Tax regulatory response was manual, including withholding tax, and there was no advanced cash management and forecasting methodology.</p></article>
+        <article class="challenge-card"><span class="challenge-number">06</span><h3>Embedded reporting logic</h3><p>Reporting logic was embedded in the legacy landscape, with no scalable single source of truth for financial data.</p></article>
+      </div>
+      <p class="challenge-callout reveal"><strong>The architectural problem:</strong> build one subscription-to-cash backbone, with correct tax and consistent postings, while orders keep flowing in from the existing front end.</p>
+
+      <div class="aspire reveal" role="group" aria-label="Business aspiration and architecture response">
+        <p class="aspire-title"><span>FROM ASPIRATION TO ARCHITECTURE</span>What the business wanted, and how the architecture answered</p>
+        <div class="aspire-grid">
+          <div><em>ORDER-TO-CASH</em><p class="aspire-want">Fully automated, integrated order-to-cash</p><strong>SOM, CI, FI-CA and FI-GL as one chain, with MuleSoft bringing in legacy orders</strong></div>
+          <div><em>OFFERS &amp; PRICING</em><p class="aspire-want">Flexible, item-based offerings and easy discount management</p><strong>Attribute-based products with AVC and pricing factors, instead of an SKU per variant</strong></div>
+          <div><em>AUTOMATION</em><p class="aspire-want">Lower revenue leakage through automation of existing processes</p><strong>Automated billing, invoicing and payment workflows in CI and FI-CA, with SD billing consolidation</strong></div>
+          <div><em>TAX &amp; FINANCE</em><p class="aspire-want">Modern tax handling and a single source of truth for financial data</p><strong>Vertex tax, withholding tax in FI-CA, and FI-CO on S/4HANA as the financial core</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ARCHITECTURE -->
+    <section class="case-section case-diagrams" id="architecture" aria-labelledby="architecture-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / ARCHITECTURE</p>
+          <h2 id="architecture-title">From a front-end order to a <em>posted invoice.</em></h2>
+          <p>Two simplified, anonymized views: the end-to-end subscription-to-cash architecture, and how product attributes and pricing factors produce a configured offer price.</p>
+        </div>
+
+        <article class="ad-panel ad-panel-after reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label ad-label-after">SUBSCRIPTION-TO-CASH ARCHITECTURE</span>
+            <h3>Integrated SOM, CI, FI-CA and tax architecture</h3>
+            <p>MuleSoft brings legacy orders into SAP Subscription Order Management, which creates the provider contract for Convergent Invoicing and FI-CA. Tax is calculated externally, services orders are billed through the same invoicing process, and postings reach the general ledger.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="Subscription-to-cash architecture diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 484" role="img" aria-labelledby="stc-title stc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="stc-title">Subscription-to-cash architecture on SAP S/4HANA with SAP BRIM</title>
+<desc id="stc-desc">Front-end channels feed order capture in a legacy ECC system. MuleSoft mediates orders into SAP Subscription Order Management on S/4HANA, which creates provider contracts in Convergent Invoicing and FI-CA. Master data supports the flow, and the Vertex tax engine provides estimated tax at order and final tax at invoice. Services orders and project systems feed Convergent Invoicing, withholding tax applies in FI-CA, and credit and dispute management connect through FSCM. The chain ends in FI-GL and controlling. Convergent Invoicing connects to invoice output and e-invoicing, FI-CA to payment providers and banks, and the ledger to the in-house revenue recognition system and treasury.</desc>
+<defs><marker id="stc-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ad-arrow ad-arrow-green" d="M1 1 L7.5 4 L1 7 Z"/></marker></defs>
+<rect class="ad-zone" x="10" y="10" width="200" height="260" rx="8"/>
+<rect class="ad-zone" x="230" y="10" width="120" height="260" rx="8"/>
+<rect class="ad-zone" x="370" y="10" width="470" height="90" rx="8"/>
+<rect class="ad-zone" x="370" y="110" width="470" height="360" rx="8"/>
+<rect class="ad-zone" x="860" y="192" width="230" height="278" rx="8"/>
+<rect class="ad-group ad-group-green" x="10" y="290" width="340" height="180" rx="8"/>
+<text class="ad-note-h" x="28" y="314" text-anchor="start">RELEASE 1 OBJECTIVE</text>
+<text class="ad-note-t" x="28" y="342" text-anchor="start">Replace the legacy ECC billing, invoicing</text>
+<text class="ad-note-t" x="28" y="363" text-anchor="start">and financial management with SAP BRIM,</text>
+<text class="ad-note-t" x="28" y="384" text-anchor="start">FI-CA and controlling on S/4HANA, with</text>
+<text class="ad-note-t" x="28" y="405" text-anchor="start">tax, services, projects and revenue</text>
+<text class="ad-note-t" x="28" y="426" text-anchor="start">recognition connected around it.</text>
+<path class="ad-line ad-line-strong" d="M110 124 V142" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M194 184 H240" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M340 184 H600" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M580 63 H590 V160 H600" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M712 92 V142" marker-end="url(#stc-arrow)" marker-start="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M832 92 V240 H824" marker-end="url(#stc-arrow)" marker-start="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M712 202 V226" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M712 286 V310" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M712 370 V394" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M580 256 H600" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M580 340 H600" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M580 424 H592 V352 H600" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M824 272 H876" marker-end="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M824 340 H876" marker-end="url(#stc-arrow)" marker-start="url(#stc-arrow)"/>
+<path class="ad-line ad-line-strong" d="M824 424 H876" marker-end="url(#stc-arrow)"/>
+<g class="ad-node ad-n-plain"><rect x="24" y="44" width="172" height="80" rx="6"/>
+<text class="ad-h" x="110.0" y="70.2" text-anchor="middle">FRONT-END CHANNELS</text>
+<text class="ad-t" x="110.0" y="88.2" text-anchor="middle">CRM, e-commerce and</text>
+<text class="ad-t" x="110.0" y="103.8" text-anchor="middle">partner channels</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="24" y="142" width="172" height="84" rx="6"/>
+<text class="ad-h" x="110.0" y="170.2" text-anchor="middle">LEGACY ECC</text>
+<text class="ad-t" x="110.0" y="188.2" text-anchor="middle">Order capture</text>
+<text class="ad-t" x="110.0" y="203.8" text-anchor="middle">(legacy order entry)</text>
+</g>
+<g class="ad-node ad-n-int"><rect x="240" y="142" width="100" height="84" rx="6"/>
+<text class="ad-h" x="290.0" y="170.2" text-anchor="middle">MULESOFT</text>
+<text class="ad-t" x="290.0" y="188.2" text-anchor="middle">Integration</text>
+<text class="ad-t" x="290.0" y="203.8" text-anchor="middle">layer</text>
+</g>
+<text class="ad-s" x="483" y="150" text-anchor="middle">Orders arrive as subscription</text>
+<text class="ad-s" x="483" y="165" text-anchor="middle">orders and provider contracts</text>
+<g class="ad-node ad-n-plain"><rect x="386" y="34" width="194" height="58" rx="6"/>
+<text class="ad-h" x="483.0" y="49.2" text-anchor="middle">MASTER DATA</text>
+<text class="ad-t" x="483.0" y="67.2" text-anchor="middle">MDM · business partner</text>
+<text class="ad-t" x="483.0" y="82.8" text-anchor="middle">Product · variant config.</text>
+</g>
+<g class="ad-node ad-n-hi"><rect x="600" y="34" width="234" height="58" rx="6"/>
+<text class="ad-h" x="717.0" y="49.2" text-anchor="middle">VERTEX TAX ENGINE</text>
+<text class="ad-t" x="717.0" y="67.2" text-anchor="middle">Estimated tax at order</text>
+<text class="ad-t" x="717.0" y="82.8" text-anchor="middle">Final tax at invoice</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="600" y="142" width="224" height="60" rx="6"/>
+<text class="ad-h" x="712.0" y="158.2" text-anchor="middle">SUBSCRIPTION ORDER MGMT</text>
+<text class="ad-t" x="712.0" y="176.2" text-anchor="middle">Orders · provider contracts</text>
+<text class="ad-t" x="712.0" y="191.8" text-anchor="middle">Advanced variant config.</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="600" y="226" width="224" height="60" rx="6"/>
+<text class="ad-h" x="712.0" y="242.2" text-anchor="middle">CONVERGENT INVOICING</text>
+<text class="ad-t" x="712.0" y="260.2" text-anchor="middle">Billable items · billing</text>
+<text class="ad-t" x="712.0" y="275.8" text-anchor="middle">Consolidated invoicing</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="600" y="310" width="224" height="60" rx="6"/>
+<text class="ad-h" x="712.0" y="326.2" text-anchor="middle">FI-CA</text>
+<text class="ad-t" x="712.0" y="344.2" text-anchor="middle">Receivables · payments</text>
+<text class="ad-t" x="712.0" y="359.8" text-anchor="middle">Clearing · collections</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="600" y="394" width="224" height="60" rx="6"/>
+<text class="ad-h" x="712.0" y="410.2" text-anchor="middle">FI-GL &amp; CO</text>
+<text class="ad-t" x="712.0" y="428.2" text-anchor="middle">Financial postings</text>
+<text class="ad-t" x="712.0" y="443.8" text-anchor="middle">Controlling · profitability</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="386" y="226" width="194" height="60" rx="6"/>
+<text class="ad-h" x="483.0" y="242.2" text-anchor="middle">SD &amp; PROJECT SYSTEMS</text>
+<text class="ad-t" x="483.0" y="260.2" text-anchor="middle">Training and consulting</text>
+<text class="ad-t" x="483.0" y="275.8" text-anchor="middle">services billed via CI</text>
+</g>
+<g class="ad-node ad-n-hi"><rect x="386" y="310" width="194" height="60" rx="6"/>
+<text class="ad-h" x="483.0" y="326.2" text-anchor="middle">WITHHOLDING TAX</text>
+<text class="ad-t" x="483.0" y="344.2" text-anchor="middle">Accrual at invoice or</text>
+<text class="ad-t" x="483.0" y="359.8" text-anchor="middle">payment · code per product</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="386" y="394" width="194" height="60" rx="6"/>
+<text class="ad-h" x="483.0" y="410.2" text-anchor="middle">FSCM</text>
+<text class="ad-t" x="483.0" y="428.2" text-anchor="middle">Credit checks at order</text>
+<text class="ad-t" x="483.0" y="443.8" text-anchor="middle">Disputes on invoices</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="876" y="226" width="186" height="60" rx="6"/>
+<text class="ad-h" x="969.0" y="242.2" text-anchor="middle">OPENTEXT</text>
+<text class="ad-t" x="969.0" y="260.2" text-anchor="middle">Invoice output and</text>
+<text class="ad-t" x="969.0" y="275.8" text-anchor="middle">e-invoicing</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="876" y="310" width="186" height="60" rx="6"/>
+<text class="ad-h" x="969.0" y="326.2" text-anchor="middle">PAYMENTS &amp; BANKS</text>
+<text class="ad-t" x="969.0" y="344.2" text-anchor="middle">Payment providers</text>
+<text class="ad-t" x="969.0" y="359.8" text-anchor="middle">and bank files</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="876" y="394" width="186" height="60" rx="6"/>
+<text class="ad-h" x="969.0" y="410.2" text-anchor="middle">REVENUE &amp; TREASURY</text>
+<text class="ad-t" x="969.0" y="428.2" text-anchor="middle">In-house RevRec system</text>
+<text class="ad-t" x="969.0" y="443.8" text-anchor="middle">Cash and treasury</text>
+</g>
+<g class="ad-badge ad-badge-gain"><circle cx="198" cy="29" r="11"/><text x="198" y="33" text-anchor="middle">1</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="806" cy="127" r="11"/><text x="806" y="131" text-anchor="middle">2</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="820" cy="22" r="11"/><text x="820" y="26" text-anchor="middle">3</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="1076" cy="211" r="11"/><text x="1076" y="215" text-anchor="middle">4</text></g>
+<text class="ad-zt" x="26" y="27">ORDER CAPTURE</text>
+<text class="ad-zt" x="246" y="27">MEDIATION</text>
+<text class="ad-zt" x="386" y="27">MASTER DATA &amp; TAX ENGINE</text>
+<text class="ad-zt" x="386" y="127">SAP S/4HANA 1909  ·  SAP BRIM</text>
+<text class="ad-zt" x="876" y="209">OUTPUT, PAYMENTS &amp; REVENUE</text>
+</svg>
+          </div>
+          <ol class="ad-points ad-points-gain">
+            <li><b>Capture.</b> Legacy orders reach S/4HANA through a MuleSoft mediation layer</li>
+            <li><b>Subscribe to cash.</b> SOM, Convergent Invoicing, FI-CA and FI-GL form one chain</li>
+            <li><b>Tax.</b> Vertex estimates tax at order and finalizes it at invoice; withholding tax is handled in FI-CA</li>
+            <li><b>Outputs.</b> Invoices, payments, revenue recognition and treasury connect on standard interfaces</li>
+          </ol>
+        </article>
+
+        <article class="ad-panel reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label">ILLUSTRATIVE EXAMPLE</span>
+            <h3>How attributes and pricing factors configure an offer</h3>
+            <p>Attribute-driven offers replace one product per variant. This model was implemented for the client; the values shown here are illustrative, not client data. Attributes define each offer, a simulation checks the values, and a base price is multiplied by factors for term, access model and connectivity.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="Illustrative pricing factor diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 350" role="img" aria-labelledby="pf-title pf-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="pf-title">Illustrative offer price built from a base price and pricing factors</title>
+<desc id="pf-desc">A three-step flow of select, simulate and review, followed by a worked example. A base price of 1,000 is multiplied by a term factor of 3.0 for a three-year term, an access factor of 2.0 for multi-user access and a connectivity factor of 1.5 for offline use, giving an offer price of 9,000. Values are illustrative.</desc>
+<defs><marker id="pf-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ad-arrow ad-arrow-green" d="M1 1 L7.5 4 L1 7 Z"/></marker></defs>
+<rect class="ad-zone" x="10" y="10" width="1080" height="330" rx="8"/>
+<text class="ad-col" x="26" y="27" text-anchor="start">ILLUSTRATIVE OFFER  ·  ATTRIBUTES AND PRICING FACTORS DRIVE EVERY CONFIGURED PRICE</text>
+<g class="ad-node ad-n-core"><rect x="30" y="44" width="300" height="52" rx="6"/>
+<text class="ad-h" x="180.0" y="64.0" text-anchor="middle">1  SELECT</text>
+<text class="ad-t" x="180.0" y="82.0" text-anchor="middle">Product and possible values</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="400" y="44" width="300" height="52" rx="6"/>
+<text class="ad-h" x="550.0" y="64.0" text-anchor="middle">2  SIMULATE</text>
+<text class="ad-t" x="550.0" y="82.0" text-anchor="middle">Offer for the selected values</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="770" y="44" width="300" height="52" rx="6"/>
+<text class="ad-h" x="920.0" y="64.0" text-anchor="middle">3  REVIEW</text>
+<text class="ad-t" x="920.0" y="82.0" text-anchor="middle">Exceptions to the product rules</text>
+</g>
+<path class="ad-line ad-line-strong" d="M338 70 H392" marker-end="url(#pf-arrow)"/>
+<path class="ad-line ad-line-strong" d="M708 70 H762" marker-end="url(#pf-arrow)"/>
+<g class="ad-block"><rect x="30" y="130" width="170" height="170" rx="6"/></g>
+<text class="ad-col" x="115" y="156" text-anchor="middle">BASE PRICE</text>
+<text class="ad-big" x="115" y="218" text-anchor="middle">1,000</text>
+<text class="ad-s" x="115" y="246" text-anchor="middle">per base offer, set by</text>
+<text class="ad-s" x="115" y="261" text-anchor="middle">business model, usage</text>
+<text class="ad-s" x="115" y="276" text-anchor="middle">and term</text>
+<g class="ad-block"><rect x="228" y="130" width="190" height="170" rx="6"/></g>
+<text class="ad-col" x="323" y="156" text-anchor="middle">TERM FACTOR</text>
+<g class="ad-opt ad-opt"><rect x="240" y="172" width="166" height="30" rx="4"/><text class="ad-opt-t" x="252" y="192" text-anchor="start">Month</text><text class="ad-opt-v" x="394" y="192" text-anchor="end">0.125</text></g>
+<g class="ad-opt ad-opt"><rect x="240" y="210" width="166" height="30" rx="4"/><text class="ad-opt-t" x="252" y="230" text-anchor="start">Annual</text><text class="ad-opt-v" x="394" y="230" text-anchor="end">1.0</text></g>
+<g class="ad-opt-sel ad-opt"><rect x="240" y="248" width="166" height="30" rx="4"/><text class="ad-opt-t-sel" x="252" y="268" text-anchor="start">3-year</text><text class="ad-opt-v-sel" x="394" y="268" text-anchor="end">3.0</text></g>
+<g class="ad-block"><rect x="446" y="130" width="190" height="170" rx="6"/></g>
+<text class="ad-col" x="541" y="156" text-anchor="middle">ACCESS FACTOR</text>
+<g class="ad-opt ad-opt"><rect x="458" y="172" width="166" height="30" rx="4"/><text class="ad-opt-t" x="470" y="192" text-anchor="start">Single-user</text><text class="ad-opt-v" x="612" y="192" text-anchor="end">1.0</text></g>
+<g class="ad-opt-sel ad-opt"><rect x="458" y="210" width="166" height="30" rx="4"/><text class="ad-opt-t-sel" x="470" y="230" text-anchor="start">Multi-user</text><text class="ad-opt-v-sel" x="612" y="230" text-anchor="end">2.0</text></g>
+<g class="ad-block"><rect x="664" y="130" width="190" height="170" rx="6"/></g>
+<text class="ad-col" x="759" y="156" text-anchor="middle">CONNECTIVITY FACTOR</text>
+<g class="ad-opt ad-opt"><rect x="676" y="172" width="166" height="30" rx="4"/><text class="ad-opt-t" x="688" y="192" text-anchor="start">Online</text><text class="ad-opt-v" x="830" y="192" text-anchor="end">1.0</text></g>
+<g class="ad-opt-sel ad-opt"><rect x="676" y="210" width="166" height="30" rx="4"/><text class="ad-opt-t-sel" x="688" y="230" text-anchor="start">Offline</text><text class="ad-opt-v-sel" x="830" y="230" text-anchor="end">1.5</text></g>
+<text class="ad-op" x="214" y="225" text-anchor="middle">×</text>
+<text class="ad-op" x="432" y="225" text-anchor="middle">×</text>
+<text class="ad-op" x="650" y="225" text-anchor="middle">×</text>
+<text class="ad-op" x="868" y="225" text-anchor="middle">=</text>
+<g class="ad-block-out"><rect x="882" y="130" width="170" height="170" rx="6"/></g>
+<text class="ad-col" x="967" y="156" text-anchor="middle">OFFER PRICE</text>
+<text class="ad-big-em" x="967" y="218" text-anchor="middle">9,000</text>
+<text class="ad-s" x="967" y="246" text-anchor="middle">1,000 × 3.0 × 2.0 × 1.5</text>
+<text class="ad-s" x="967" y="261" text-anchor="middle">3-year, multi-user,</text>
+<text class="ad-s" x="967" y="276" text-anchor="middle">offline</text>
+<text class="ad-s" x="30" y="326" text-anchor="start">Illustrative values. Attributes such as business model, intended usage, term, access model and connectivity combine through If-Then rules.</text>
+</svg>
+          </div>
+        </article>
+
+        <p class="diagram-disclaimer">Architecture note: These are conceptual, anonymized views derived from the engagement architecture. They intentionally simplify individual interfaces and are not a physical deployment diagram.</p>
+      </div>
+    </section>
+
+    <!-- 03 SOLUTION -->
+    <section class="case-section case-shell" id="design" aria-labelledby="design-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SOLUTION</p>
+        <h2 id="design-title">Designing the whole <em>subscription lifecycle.</em></h2>
+        <p>The solution had to cover how subscription products are defined, how orders arrive, how they are billed and paid, how tax is determined, and how the ledger stays in step.</p>
+      </div>
+      <div class="solution-list reveal">
+        <article><span>01</span><div><h3>Subscription products and AVC</h3><p>Designed high-level and detailed solution architectures in line with SAP best practice. Configured and managed subscription products with Advanced Variant Configuration, so that attributes such as term, intended usage, business model and renewability define each offer, and pricing factors derive its price, replacing a stock keeping unit for every variant and hand-maintained price lists.</p></div></article>
+        <article><span>02</span><div><h3>Legacy ECC to S/4HANA SOM with MuleSoft</h3><p>Led the integration of the legacy ECC order capture with S/4HANA Subscription Order Management, using MuleSoft as the mediation layer. Each order is brought across and creates a subscription order in SOM and a provider contract in Convergent Invoicing and FI-CA, streamlining order processing.</p></div></article>
+        <article><span>03</span><div><h3>Billing, invoicing and payments</h3><p>Oversaw end-to-end billing and invoicing in Convergent Invoicing, including SD billing consolidation so that services orders and subscription charges share one process. Established incoming and outgoing payment workflows in FI-CA.</p></div></article>
+        <article><span>04</span><div><h3>External tax with Vertex</h3><p>Designed the integration of SAP BRIM with the Vertex tax engine, working hand in hand with the Vertex consultant. Tax is estimated during order capture in SOM and finalized during invoicing in FI-CA, using product classification, ship-to, ship-from and bill-to addresses and customer exemption data to decide what is taxed, where and for whom.</p></div></article>
+        <article><span>05</span><div><h3>Withholding tax</h3><p>Contributed to the withholding tax design in FI-CA. Where customers deduct tax at payment, the design determines whether it is accrued at invoicing or at payment, and extends the standard model so that a single contract account and invoice can carry products with different withholding codes.</p></div></article>
+        <article><span>06</span><div><h3>Financial integration and go-live</h3><p>Designed the integration between S/4HANA and the in-house revenue recognition system so recognition stays synchronized. Delivered system walkthroughs and sprint demos, and supported cutover planning, execution and pre-go-live activities for a smooth transition.</p></div></article>
+      </div>
+    </section>
+
+    <!-- 04 INTEGRATION -->
+    <section class="case-section case-section-tight case-shell" id="integration" aria-labelledby="integration-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / SYSTEM INTEGRATION</p>
+        <h2 id="integration-title">One order touching <em>many systems.</em></h2>
+        <p>The BRIM core sits in the middle of an order, tax, billing and revenue flow. Each connection had its own timing, ownership and failure handling.</p>
+      </div>
+      <div class="integration-matrix integration-matrix-words reveal">
+        <div><strong>Order</strong><span>Legacy to SOM</span><small>Legacy ECC orders arrive in S/4HANA through MuleSoft as subscription orders and provider contracts.</small></div>
+        <div><strong>Tax</strong><span>Estimated, then final</span><small>Vertex calculates tax at order capture and again at invoicing, so the invoice carries the final amount.</small></div>
+        <div><strong>Billing</strong><span>SD, CI and FI-CA</span><small>Subscription and services orders converge in Convergent Invoicing, with receivables and payments in FI-CA.</small></div>
+        <div><strong>Revenue</strong><span>Synchronized</span><small>Integration with the in-house revenue recognition system keeps recognition aligned with billing.</small></div>
+      </div>
+      <div class="provider-groups reveal">
+        <div><span class="meta-label">MEDIATION</span><p>MuleSoft</p></div>
+        <div><span class="meta-label">TAX ENGINE</span><p>Vertex</p></div>
+        <div><span class="meta-label">INVOICE OUTPUT</span><p>OpenText · e-invoicing</p></div>
+        <div><span class="meta-label">LEDGER</span><p>S/4HANA Finance · FI-GL · CO</p></div>
+      </div>
+    </section>
+
+    <!-- 05 ROLE -->
+    <section class="case-section case-dark" id="role" aria-labelledby="role-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / MY ROLE &amp; CONTRIBUTION</p>
+          <h2 id="role-title">Solution Architect, <em>from legacy order entry to a subscription platform.</em></h2>
+          <p>I designed the SAP BRIM solution architecture for Release 1 of a multi-release program, working with the client&rsquo;s teams, integration engineers and a tax-engine vendor consultant.</p>
+        </div>
+        <div class="role-grid reveal">
+          <article><span>01</span><h3>Architecture ownership</h3><p>Authored high-level and detailed solution architectures for SAP BRIM on S/4HANA, aligned with SAP best practice and the program&rsquo;s release scope.</p></article>
+          <article><span>02</span><h3>Integration leadership</h3><p>Led the MuleSoft integration of legacy ECC orders into SOM and designed the connections to SD billing, payments and the in-house revenue recognition system.</p></article>
+          <article><span>03</span><h3>Tax design</h3><p>Designed the BRIM and Vertex integration, a capability that was new to the program team, and contributed to the withholding tax approach in FI-CA.</p></article>
+          <article><span>04</span><h3>Delivery and transition</h3><p>Delivered walkthroughs and sprint demos, resolved business-process questions, and supported cutover planning, execution and pre-go-live activities.</p></article>
+        </div>
+        <blockquote class="role-quote reveal">&ldquo;The hardest part of subscription billing is not the billing. It is making orders, tax, invoices and the ledger agree.&rdquo;</blockquote>
+      </div>
+    </section>
+
+    <!-- 06 OUTCOMES -->
+    <section class="case-section case-shell" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / BUSINESS &amp; ARCHITECTURE OUTCOMES</p>
+        <h2 id="outcomes-title">Accurate tax. <em>One subscription backbone.</em></h2>
+        <p>The outcomes describe what the implementation delivered: a connected, tax-aware subscription-to-cash process on S/4HANA.</p>
+      </div>
+
+      <div class="outcome-flagship flagship-word reveal">
+        <div class="flagship-figure">
+          <span class="flagship-tag">Headline outcome · delivered</span>
+          <strong>Vertex</strong>
+          <span class="flagship-unit">tax engine integrated with SAP BRIM</span>
+        </div>
+        <div class="flagship-copy">
+          <h3>Accurate tax, from order to invoice, in a subscription platform.</h3>
+          <p>Tax is calculated externally as an estimate during subscription order capture and again as the final amount during invoicing. The BRIM and tax-engine integration was new to the program team, and I designed it hand in hand with the vendor&rsquo;s consultant, alongside the withholding tax approach for customers who deduct tax at payment.</p>
+          <ul class="flagship-chips" aria-label="Techniques"><li>SAP BRIM</li><li>Vertex</li><li>Withholding tax</li></ul>
+        </div>
+      </div>
+
+      <div class="outcome-grid outcome-grid-4 reveal">
+        <article class="outcome-card"><strong>Integrated</strong><span>ECC to S/4HANA SOM</span><p>Legacy orders reach S/4HANA through MuleSoft as subscription orders and provider contracts.</p><small>DELIVERED</small></article>
+        <article class="outcome-card"><strong>Configured</strong><span>Subscription products</span><p>Attribute-based subscription products configured with Advanced Variant Configuration, replacing a stock keeping unit for every variant.</p><small>CONFIGURED</small></article>
+        <article class="outcome-card"><strong>Automated</strong><span>CI and FI-CA billing</span><p>Billing, invoicing and payment workflows run through Convergent Invoicing and FI-CA, including SD billing consolidation.</p><small>IMPLEMENTED</small></article>
+        <article class="outcome-card"><strong>Unified</strong><span>Multi-channel billing</span><p>Subscription and services orders flow into one billing, receivables and tax process.</p><small>DELIVERED</small></article>
+      </div>
+
+      <div class="outcome-context reveal">
+        <p><strong>What changed:</strong> orders, tax, invoices and the ledger now run through one connected architecture on S/4HANA, replacing the legacy billing core for Release 1 and giving the business a base to build later releases on.</p>
+        <p class="outcome-qualifier">This case study focuses on delivered capabilities rather than quantified business benefits.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="case-section case-section-tight case-shell" id="perspective" aria-labelledby="perspective-title">
+      <div class="closing-panel reveal">
+        <p class="eyebrow">A FINAL PERSPECTIVE</p>
+        <h2 id="perspective-title">Subscription revenue works when orders, tax and the ledger <em>speak the same language.</em></h2>
+        <p>This engagement combined a legacy replacement, a new subscription model and an external tax engine into one connected process. My contribution was to design the architecture and the integrations that let a legacy front end, SAP BRIM and the finance landscape work as one.</p>
+        <div class="closing-actions">
+          <a href="../index.html#contact" class="case-cta">Discuss a similar challenge <span aria-hidden="true">→</span></a>
+          <a href="../index.html#cases" class="case-back-link">Back to cases <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CASE STUDY -->
+    <section class="next-case-section" id="next-case-study" aria-labelledby="next-case-title" hidden>
+      <div class="case-shell">
+        <div class="next-case-inner">
+          <div class="next-case-content">
+            <p class="eyebrow">Continue exploring</p>
+            <span class="next-case-number" id="next-case-number"></span>
+            <h2 id="next-case-title"></h2>
+            <p class="next-case-taxonomy" id="next-case-taxonomy"></p>
+            <p class="next-case-summary" id="next-case-summary"></p>
+            <div class="next-case-platform" id="next-case-platform"></div>
+            <a class="next-case-link" id="next-case-link" href="#">Explore next case study <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="next-case-aside">
+            <span class="meta-label">Project</span>
+            <p id="next-case-project"></p>
+            <span class="meta-label">Role</span>
+            <p id="next-case-role"></p>
+            <span class="meta-label">Platform</span>
+            <p id="next-case-release"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <div class="case-footer-inner">
+      <div class="case-footer-copy">
+        © <span id="case-year">2026</span> Amit Kumar Shaw
+        <span class="case-footer-note">Selected architectural work · Anonymized case study</span>
+      </div>
+      <nav class="case-footer-links" aria-label="Footer navigation">
+        <a href="../thinking.html">Thinking</a>
+        <a href="../index.html#cases">Selected Work</a>
+        <a href="../index.html#contact">Contact</a>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <a href="../privacy.html">Privacy</a>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <div class="case-footer-info">
+          <button type="button" aria-label="Analytics information" aria-describedby="case-analytics-tooltip">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM9.1 12H6.9v-.9h.6V8.3h-.6v-.9h1.6v3.7h.6V12z"/></svg>
+          </button>
+          <span id="case-analytics-tooltip" class="case-footer-tooltip" role="tooltip">This site uses Google Analytics to understand usage patterns. See the Privacy page for details about analytics and your available choices.</span>
+        </div>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <a href="../disclaimer.html">Disclaimer</a>
+        <a href="#top">Top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+<!-- Google Analytics (unchanged from case studies 01 and 02) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-5BD4LY1CJZ";
+  document.head.appendChild(gaScript);
+  gtag('js', new Date());
+  gtag('config', 'G-5BD4LY1CJZ', { 'anonymize_ip': true });
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revenue Accounting Transformation | Amit Kumar Shaw</title>
+  <meta name="description" content="A revenue accounting case study: implementing SAP Revenue Accounting and Reporting (RAR) and integrating it with SAP BRIM and SD to enable IFRS 15 / ASC 606 compliant, automated revenue recognition for a major telecommunications conglomerate.">
+  <meta name="author" content="Amit Kumar Shaw">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#EEF2EF">
+  <link rel="canonical" href="https://www.amitkshaw.com/cases/telecom-rar-transformation.html">
+
+  <!-- Google / Bing / Yandex Site Verification -->
+  <meta name="google-site-verification" content="RAnfqnGJUVRSYyk5dLMN1EYz30sf9PEhcmC2HPdIJug">
+  <meta name="msvalidate.01" content="963ef1c87bbfda62af735dc044b34f87">
+  <meta name="yandex-verification" content="18f28b733a1a954b">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Amit Kumar Shaw">
+  <meta property="og:title" content="Revenue Accounting Transformation | Amit Kumar Shaw">
+  <meta property="og:description" content="IFRS 15 / ASC 606 compliant, automated revenue recognition with SAP RAR integrated with SAP BRIM and SD.">
+  <meta property="og:url" content="https://www.amitkshaw.com/cases/telecom-rar-transformation.html">
+  <meta property="og:image" content="https://www.amitkshaw.com/assets/og-case-02.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Revenue Accounting Transformation">
+  <meta name="twitter:description" content="IFRS 15 / ASC 606 compliant, automated revenue recognition with SAP RAR, BRIM and SD.">
+  <meta name="twitter:image" content="https://www.amitkshaw.com/assets/og-case-02.png">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Revenue Accounting Transformation","description":"A revenue accounting case study: implementing SAP Revenue Accounting and Reporting (RAR) and integrating it with SAP BRIM and SD to enable IFRS 15 / ASC 606 compliant, automated revenue recognition for a major telecommunications conglomerate.","author":{"@type":"Person","name":"Amit Kumar Shaw","url":"https://www.amitkshaw.com/"},"mainEntityOfPage":"https://www.amitkshaw.com/cases/telecom-rar-transformation.html","image":"https://www.amitkshaw.com/assets/og-case-02.png"}
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.amitkshaw.com/"},
+    {"@type":"ListItem","position":2,"name":"Cases","item":"https://www.amitkshaw.com/#cases"},
+    {"@type":"ListItem","position":3,"name":"Revenue Accounting Transformation","item":"https://www.amitkshaw.com/cases/telecom-rar-transformation.html"}]}
+  </script>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/01-global.css">
+  <link rel="stylesheet" href="../css/02-case-study-01.css">
+  <link rel="stylesheet" href="../css/02-case-study-02.css">
+  <script src="../js/data/cases.js" defer></script>
+  <script src="../js/non-data/case-study.js" defer></script>
+</head>
+
+<body id="top" class="case-page" data-case-id="telecom-rar-transformation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="case-scroll-progress" class="case-scroll-progress" aria-hidden="true"></div>
+
+  <header class="case-site-header">
+    <div class="case-shell case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Amit Kumar Shaw, home">AMIT KUMAR SHAW</a>
+      <div class="case-nav-context">
+        <a href="../index.html#cases" class="case-nav-section">Cases</a>
+        <span class="case-nav-separator" aria-hidden="true">/</span>
+        <span class="case-nav-type" aria-current="page">Revenue Accounting</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="case-toc" aria-label="On this page">
+    <div class="case-shell case-toc-inner">
+      <a href="#challenge">01. Challenge</a>
+      <a href="#architecture">02. Architecture</a>
+      <a href="#design">03. Solution</a>
+      <a href="#integration">04. Integration</a>
+      <a href="#role">05. My role</a>
+      <a href="#outcomes">06. Outcomes</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="case-shell case-hero-grid">
+        <div class="case-hero-copy">
+          <p class="eyebrow animate-reveal"><span>CASE STUDY 02</span><span>REVENUE ACCOUNTING · IFRS 15 · TELECOM</span></p>
+          <p class="case-kicker animate-reveal delay-1">ENTERPRISE ARCHITECTURE · ANONYMIZED</p>
+          <h1 id="case-title" class="animate-reveal delay-1">Turning complex telecom contracts into <em>compliant, automated revenue.</em></h1>
+          <p class="case-lede animate-reveal delay-2">Implementing SAP Revenue Accounting and Reporting (RAR) for a major telecommunications conglomerate&rsquo;s greenfield ERP transformation, and integrating it with SAP BRIM and SD, so that every contract is recognized under IFRS 15 / ASC 606 from order to ledger.</p>
+          <ul class="case-hero-tags animate-reveal delay-3" aria-label="Technologies">
+            <li>SAP S/4HANA</li><li>SAP RAR</li><li>SAP BRIM</li><li>SAP SD</li><li>BRF+</li><li>IFRS 15</li>
+          </ul>
+        </div>
+
+        <aside class="case-hero-aside animate-reveal delay-3" aria-label="Engagement details">
+          <div class="aside-result aside-result-word">
+            <span class="meta-label">HEADLINE RESULT</span>
+            <p><strong>IFRS 15</strong><span>compliant revenue recognition, automated from order to ledger</span></p>
+          </div>
+          <dl>
+            <div><dt class="meta-label">MY ROLE</dt><dd>SAP RAR Consultant</dd></div>
+            <div><dt class="meta-label">INDUSTRY</dt><dd>Telecommunications</dd></div>
+            <div><dt class="meta-label">PLATFORM</dt><dd>SAP S/4HANA · RAR · BRIM · SD</dd></div>
+            <div><dt class="meta-label">SCOPE</dt><dd>Revenue recognition · Contract accounting · IFRS 15 · FI-CA</dd></div>
+            <div><dt class="meta-label">ENGAGEMENT</dt><dd>Greenfield ERP transformation · multi-year program</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MANDATE -->
+    <section class="case-statement" aria-labelledby="mandate-title">
+      <div class="case-shell">
+        <p class="eyebrow">THE ACCOUNTING MANDATE</p>
+        <h2 id="mandate-title" class="reveal">Make revenue follow the contract, <em>from order to ledger.</em></h2>
+        <div class="case-statement-grid reveal">
+          <div class="case-mission">
+            <span class="meta-label">THE MISSION</span>
+            <p>Enable IFRS-15 compliant revenue recognition by implementing SAP Revenue Accounting and Reporting and integrating it with SAP BRIM and SD.</p>
+          </div>
+          <p>The challenge was not simply to configure a revenue accounting module. IFRS 15 / ASC 606 was becoming the governing standard, and every multi-component telecommunications contract had to be split into performance obligations, priced, allocated and recognized consistently, and be traceable from the order, through billing and fulfillment, to the general ledger.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CHALLENGE -->
+    <section class="case-section case-shell" id="challenge" aria-labelledby="challenge-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / THE CHALLENGE</p>
+        <h2 id="challenge-title">A new standard. <em>Every contract affected.</em></h2>
+        <p>The program was building a new ERP landscape from scratch while the accounting rules for revenue were changing underneath it. Revenue accounting had to be right from the start.</p>
+      </div>
+      <div class="challenge-grid reveal">
+        <article class="challenge-card"><span class="challenge-number">01</span><h3>A standard becoming effective</h3><p>Implement SAP RAR and adopt IFRS 15 / ASC 606 at the moment the standard came into force, so the new landscape was compliant by design rather than corrected afterwards.</p></article>
+        <article class="challenge-card"><span class="challenge-number">02</span><h3>Order-to-revenue traceability</h3><p>Revenue recognition had to follow the contract all the way from order provisioning through invoicing and the fulfillment of each performance obligation.</p></article>
+        <article class="challenge-card"><span class="challenge-number">03</span><h3>Complex contract structures</h3><p>Multi-component contracts, month-to-month terms, early cancellation fees and both time-based and event-based fulfillment all had to follow one revenue model.</p></article>
+        <article class="challenge-card"><span class="challenge-number">04</span><h3>Three systems, one revenue model</h3><p>BRIM, SD and RAR had to work together in a single-system landscape, passing contract, billing and fulfillment data reliably and in real time.</p></article>
+        <article class="challenge-card"><span class="challenge-number">05</span><h3>Legacy contract migration</h3><p>Open revenue contracts had to move from legacy systems as the program set out to retire a large legacy estate, without losing data integrity or continuity.</p></article>
+        <article class="challenge-card"><span class="challenge-number">06</span><h3>Reconciliation and audit readiness</h3><p>Revenue postings had to reconcile between the source systems and the general ledger to support accurate reporting and audit compliance.</p></article>
+      </div>
+      <p class="challenge-callout reveal"><strong>The accounting problem:</strong> apply one standard revenue model to every contract, without hand-built exceptions, and be able to prove that it reconciles.</p>
+    </section>
+
+    <!-- 02 ARCHITECTURE -->
+    <section class="case-section case-diagrams" id="architecture" aria-labelledby="architecture-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / ARCHITECTURE</p>
+          <h2 id="architecture-title">From a signed contract to a <em>recognized revenue posting.</em></h2>
+          <p>Two simplified, anonymized views: the integrated order-to-revenue architecture, and how a single multi-component contract is split into performance obligations and recognized.</p>
+        </div>
+
+        <article class="ad-panel ad-panel-after reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label ad-label-after">ORDER-TO-REVENUE ARCHITECTURE</span>
+            <h3>Integrated BRIM, SD and RAR revenue flow</h3>
+            <p>Orders captured in SAP CRM flow to Convergent Invoicing and FI-CA, where provider contracts are created. Billing, sales and delivery data reach RAR as revenue accounting items, and RAR applies the IFRS 15 five-step model before posting to the ledger.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="Order-to-revenue architecture diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 534" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Order-to-revenue architecture with SAP BRIM, SD and RAR</title>
+<desc id="flow-desc">Orders captured in SAP CRM on HANA create provider contracts in SAP BRIM Convergent Invoicing and FI-CA. Convergent Invoicing and SAP SD send order, fulfillment and invoice items to SAP RAR as revenue accounting items. RAR applies five steps: identify the contract, identify performance obligations, determine the transaction price, allocate it by relative standalone selling price using BRF+ decision logic, and recognize revenue as obligations are fulfilled. Revenue and cost postings go to the FI-GL and feed revenue reporting. Below, data migration of open legacy revenue contracts, reconciliation of source systems to the ledger, and end-user training and hypercare support the whole flow.</desc>
+<defs><marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ad-arrow ad-arrow-green" d="M1 1 L7.5 4 L1 7 Z"/></marker></defs>
+<rect class="ad-zone" x="10" y="10" width="250" height="370" rx="8"/>
+<rect class="ad-zone" x="280" y="10" width="150" height="370" rx="8"/>
+<rect class="ad-zone" x="450" y="10" width="480" height="370" rx="8"/>
+<rect class="ad-zone" x="950" y="10" width="140" height="370" rx="8"/>
+<rect class="ad-zone" x="10" y="396" width="1080" height="128" rx="8"/>
+<path class="ad-line ad-line-strong" d="M135 140 V158" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M244 206 H292" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M244 320 H292" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M418 83 H466" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M546 83 H558" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M638 83 H650" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M730 83 H742" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M822 83 H834" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M914 83 H962" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-strong" d="M1020 126 V144" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-dash" d="M548 432 V372" marker-end="url(#flow-arrow)"/>
+<path class="ad-line ad-line-dash" d="M850 432 V372" marker-end="url(#flow-arrow)" marker-start="url(#flow-arrow)"/>
+<path class="ad-line ad-line-dash" d="M1020 432 V382" marker-end="url(#flow-arrow)" marker-start="url(#flow-arrow)"/>
+<g class="ad-node ad-n-plain"><rect x="26" y="44" width="218" height="96" rx="6"/>
+<text class="ad-h" x="135.0" y="78.2" text-anchor="middle">SAP CRM ON HANA</text>
+<text class="ad-t" x="135.0" y="96.2" text-anchor="middle">Order capture</text>
+<text class="ad-t" x="135.0" y="111.8" text-anchor="middle">Customer orders</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="26" y="158" width="218" height="96" rx="6"/>
+<text class="ad-h" x="135.0" y="192.2" text-anchor="middle">SAP BRIM  ·  CI &amp; FI-CA</text>
+<text class="ad-t" x="135.0" y="210.2" text-anchor="middle">Provider contracts</text>
+<text class="ad-t" x="135.0" y="225.8" text-anchor="middle">Billable items · invoicing</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="26" y="272" width="218" height="96" rx="6"/>
+<text class="ad-h" x="135.0" y="306.2" text-anchor="middle">SAP SD</text>
+<text class="ad-t" x="135.0" y="324.2" text-anchor="middle">Sales orders</text>
+<text class="ad-t" x="135.0" y="339.8" text-anchor="middle">Delivery of goods</text>
+</g>
+<g class="ad-node ad-n-int"><rect x="292" y="44" width="126" height="324" rx="6"/></g>
+<text class="ad-h" x="355" y="72" text-anchor="middle">RAI</text>
+<text class="ad-t" x="355" y="92" text-anchor="middle">Revenue</text>
+<text class="ad-t" x="355" y="107" text-anchor="middle">accounting items</text>
+<g class="ad-chip ad-chip-white"><rect x="302" y="134" width="106" height="34" rx="4"/><text class="ad-c" x="355" y="155" text-anchor="middle">Order items</text></g>
+<g class="ad-chip ad-chip-white"><rect x="302" y="180" width="106" height="34" rx="4"/><text class="ad-c" x="355" y="201" text-anchor="middle">Fulfillment</text></g>
+<g class="ad-chip ad-chip-white"><rect x="302" y="226" width="106" height="34" rx="4"/><text class="ad-c" x="355" y="247" text-anchor="middle">Invoice items</text></g>
+<text class="ad-s" x="355" y="298" text-anchor="middle">Created from CI</text>
+<text class="ad-s" x="355" y="313" text-anchor="middle">transfer records</text>
+<text class="ad-s" x="355" y="328" text-anchor="middle">and SD documents</text>
+<g class="ad-chip ad-chip-step"><rect x="466" y="48" width="80" height="70" rx="5"/><text class="ad-c" x="506" y="85" text-anchor="middle">Contract</text><text class="ad-s" x="506" y="102" text-anchor="middle">per order</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="478" cy="48" r="11"/><text x="478" y="52" text-anchor="middle">1</text></g>
+<g class="ad-chip ad-chip-step"><rect x="558" y="48" width="80" height="70" rx="5"/><text class="ad-c" x="598" y="85" text-anchor="middle">POBs</text><text class="ad-s" x="598" y="102" text-anchor="middle">per item</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="570" cy="48" r="11"/><text x="570" y="52" text-anchor="middle">2</text></g>
+<g class="ad-chip ad-chip-step"><rect x="650" y="48" width="80" height="70" rx="5"/><text class="ad-c" x="690" y="85" text-anchor="middle">Price</text><text class="ad-s" x="690" y="102" text-anchor="middle">total</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="662" cy="48" r="11"/><text x="662" y="52" text-anchor="middle">3</text></g>
+<g class="ad-chip ad-chip-step"><rect x="742" y="48" width="80" height="70" rx="5"/><text class="ad-c" x="782" y="85" text-anchor="middle">Allocate</text><text class="ad-s" x="782" y="102" text-anchor="middle">by SSP</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="754" cy="48" r="11"/><text x="754" y="52" text-anchor="middle">4</text></g>
+<g class="ad-chip ad-chip-step"><rect x="834" y="48" width="80" height="70" rx="5"/><text class="ad-c" x="874" y="85" text-anchor="middle">Recognize</text><text class="ad-s" x="874" y="102" text-anchor="middle">as fulfilled</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="846" cy="48" r="11"/><text x="846" y="52" text-anchor="middle">5</text></g>
+<g class="ad-node ad-n-plain"><rect x="466" y="134" width="448" height="74" rx="6"/>
+<text class="ad-h" x="690.0" y="157.2" text-anchor="middle">BRF+ DECISION LOGIC</text>
+<text class="ad-t" x="690.0" y="175.2" text-anchor="middle">Standalone selling prices assigned per POB type</text>
+<text class="ad-t" x="690.0" y="190.8" text-anchor="middle">Allocation rules standardized across contracts</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="466" y="220" width="448" height="74" rx="6"/>
+<text class="ad-h" x="690.0" y="243.2" text-anchor="middle">REVENUE SCENARIOS</text>
+<text class="ad-t" x="690.0" y="261.2" text-anchor="middle">Month-to-month contracts · early cancellation fees</text>
+<text class="ad-t" x="690.0" y="276.8" text-anchor="middle">Invoice posting · amortization run</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="466" y="306" width="448" height="62" rx="6"/>
+<text class="ad-h" x="690.0" y="331.0" text-anchor="middle">MONITORING &amp; OPERATIONS</text>
+<text class="ad-t" x="690.0" y="349.0" text-anchor="middle">NWBC for execution, monitoring and troubleshooting</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="962" y="44" width="116" height="82" rx="6"/>
+<text class="ad-h" x="1020.0" y="71.2" text-anchor="middle">FI-GL</text>
+<text class="ad-t" x="1020.0" y="89.2" text-anchor="middle">Revenue &amp; cost</text>
+<text class="ad-t" x="1020.0" y="104.8" text-anchor="middle">postings</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="962" y="144" width="116" height="82" rx="6"/>
+<text class="ad-h" x="1020.0" y="171.2" text-anchor="middle">ANALYTICS</text>
+<text class="ad-t" x="1020.0" y="189.2" text-anchor="middle">Revenue</text>
+<text class="ad-t" x="1020.0" y="204.8" text-anchor="middle">reporting</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="26" y="432" width="336" height="74" rx="6"/>
+<text class="ad-h" x="194.0" y="455.2" text-anchor="middle">READINESS &amp; SUPPORT</text>
+<text class="ad-t" x="194.0" y="473.2" text-anchor="middle">End-user training on RAR and FI-CA</text>
+<text class="ad-t" x="194.0" y="488.8" text-anchor="middle">Hypercare and continuous improvement</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="380" y="432" width="336" height="74" rx="6"/>
+<text class="ad-h" x="548.0" y="455.2" text-anchor="middle">DATA MIGRATION</text>
+<text class="ad-t" x="548.0" y="473.2" text-anchor="middle">Open revenue contracts migrated</text>
+<text class="ad-t" x="548.0" y="488.8" text-anchor="middle">from legacy systems into RAR</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="734" y="432" width="340" height="74" rx="6"/>
+<text class="ad-h" x="904.0" y="455.2" text-anchor="middle">RECONCILIATION</text>
+<text class="ad-t" x="904.0" y="473.2" text-anchor="middle">Source systems reconciled to FI-GL</text>
+<text class="ad-t" x="904.0" y="488.8" text-anchor="middle">for accurate, audit-ready reporting</text>
+</g>
+<text class="ad-zt" x="26" y="27">OPERATIONAL SOURCES</text>
+<text class="ad-zt" x="296" y="27">INBOUND</text>
+<text class="ad-zt" x="466" y="27">SAP RAR  ·  IFRS 15 FIVE-STEP MODEL</text>
+<text class="ad-zt" x="966" y="27">LEDGER</text>
+<text class="ad-zt" x="26" y="413">ENABLERS  ·  MIGRATION, RECONCILIATION &amp; READINESS</text>
+</svg>
+          </div>
+          <ol class="ad-points ad-points-gain ad-points-steps">
+            <li><b>Contract.</b> A revenue contract is created for each operational document</li>
+            <li><b>Obligations.</b> Performance obligations are identified per contract item and POB type</li>
+            <li><b>Price.</b> Pricing conditions from the source systems are aggregated into the transaction price</li>
+            <li><b>Allocate.</b> The price is allocated across obligations by relative standalone selling price using BRF+</li>
+            <li><b>Recognize.</b> Revenue and cost are posted to the ledger as obligations are fulfilled</li>
+          </ol>
+        </article>
+
+        <article class="ad-panel reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label">ILLUSTRATIVE EXAMPLE</span>
+            <h3>One contract, several obligations, each recognized its own way</h3>
+            <p>Based on the standard SAP RAR model, not client data. It shows how a multi-component contract is split into performance obligations, priced by relative standalone selling price, and recognized over time or at an event.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="Illustrative contract diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 380" role="img" aria-labelledby="pob-title pob-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="pob-title">Illustrative contract split into performance obligations</title>
+<desc id="pob-desc">A transaction price is allocated across four performance obligations by relative standalone selling price: a subscription service recognized ratably over the service period, an installation charge recognized at invoice, a device recognized at goods issue on delivery, and usage recognized as consumed. Proportions are illustrative.</desc>
+<rect class="ad-zone" x="10" y="10" width="1080" height="360" rx="8"/>
+<text class="ad-col" x="26" y="27" text-anchor="start">ILLUSTRATIVE CONTRACT  ·  PRICE ALLOCATED TO OBLIGATIONS, RECOGNIZED OVER TIME OR AT AN EVENT</text>
+<text class="ad-col" x="30" y="56" text-anchor="start">TRANSACTION PRICE</text>
+<rect class="ad-seg-1" x="30" y="62" width="437" height="30" rx="3"/>
+<text class="ad-seg-t" x="248.5" y="82" text-anchor="middle">Subscription service</text>
+<rect class="ad-seg-2" x="467" y="62" width="104" height="30" rx="3"/>
+<text class="ad-seg-t" x="519.0" y="82" text-anchor="middle">Installation</text>
+<rect class="ad-seg-3" x="571" y="62" width="312" height="30" rx="3"/>
+<text class="ad-seg-td" x="727.0" y="82" text-anchor="middle">Device</text>
+<rect class="ad-seg-4" x="883" y="62" width="187" height="30" rx="3"/>
+<text class="ad-seg-td" x="976.5" y="82" text-anchor="middle">Usage</text>
+<text class="ad-s" x="30" y="112" text-anchor="start">Allocated across obligations by relative standalone selling price (BRF+). Proportions are illustrative.</text>
+<text class="ad-col" x="54" y="140" text-anchor="start">OBLIGATION</text>
+<text class="ad-col" x="300" y="140" text-anchor="start">FULFILLMENT</text>
+<text class="ad-col" x="446" y="140" text-anchor="start">TRIGGER</text>
+<text class="ad-col" x="640" y="140" text-anchor="start">CONTRACT TERM</text>
+<line class="ad-grid" x1="30" y1="152" x2="1070" y2="152"/>
+<circle class="ad-seg-1" cx="38" cy="178" r="6"/>
+<text class="ad-h" x="54" y="182" text-anchor="start">Subscription service</text>
+<g class="ad-chip"><rect x="300" y="166" width="124" height="24" rx="4"/><text class="ad-c" x="362" y="182" text-anchor="middle">Time-based</text></g>
+<text class="ad-t" x="446" y="182" text-anchor="start">Service period elapses</text>
+<line class="ad-grid" x1="30" y1="203" x2="1070" y2="203"/>
+<circle class="ad-seg-2" cx="38" cy="228" r="6"/>
+<text class="ad-h" x="54" y="232" text-anchor="start">Installation charge</text>
+<g class="ad-chip"><rect x="300" y="216" width="124" height="24" rx="4"/><text class="ad-c" x="362" y="232" text-anchor="middle">Event-based</text></g>
+<text class="ad-t" x="446" y="232" text-anchor="start">Customer invoice</text>
+<line class="ad-grid" x1="30" y1="253" x2="1070" y2="253"/>
+<circle class="ad-seg-3" cx="38" cy="278" r="6"/>
+<text class="ad-h" x="54" y="282" text-anchor="start">Device (goods)</text>
+<g class="ad-chip"><rect x="300" y="266" width="124" height="24" rx="4"/><text class="ad-c" x="362" y="282" text-anchor="middle">Event-based</text></g>
+<text class="ad-t" x="446" y="282" text-anchor="start">Goods issue on delivery</text>
+<line class="ad-grid" x1="30" y1="303" x2="1070" y2="303"/>
+<circle class="ad-seg-4" cx="38" cy="328" r="6"/>
+<text class="ad-h" x="54" y="332" text-anchor="start">Usage</text>
+<g class="ad-chip"><rect x="300" y="316" width="124" height="24" rx="4"/><text class="ad-c" x="362" y="332" text-anchor="middle">Event-based</text></g>
+<text class="ad-t" x="446" y="332" text-anchor="start">Consumption</text>
+<line class="ad-tl-axis" x1="640" y1="160" x2="640" y2="352"/>
+<line class="ad-tl-axis" x1="1070" y1="160" x2="1070" y2="352"/>
+<rect class="ad-seg-1" x="640" y="168" width="430" height="12" rx="6"/>
+<text class="ad-s" x="855" y="196" text-anchor="middle">recognized ratably over the service period</text>
+<path class="ad-seg-2" d="M650 216 l8 8 l-8 8 l-8 -8z"/>
+<text class="ad-s" x="668" y="228" text-anchor="start">at invoice</text>
+<path class="ad-seg-3" d="M690 266 l8 8 l-8 8 l-8 -8z"/>
+<text class="ad-s" x="708" y="278" text-anchor="start">at delivery</text>
+<line class="ad-tl-tick" x1="660" y1="312" x2="660" y2="332"/>
+<line class="ad-tl-tick" x1="730" y1="312" x2="730" y2="332"/>
+<line class="ad-tl-tick" x1="790" y1="312" x2="790" y2="332"/>
+<line class="ad-tl-tick" x1="860" y1="312" x2="860" y2="332"/>
+<line class="ad-tl-tick" x1="930" y1="312" x2="930" y2="332"/>
+<line class="ad-tl-tick" x1="1000" y1="312" x2="1000" y2="332"/>
+<line class="ad-tl-tick" x1="1050" y1="312" x2="1050" y2="332"/>
+<text class="ad-s" x="855" y="349" text-anchor="middle">as consumed</text>
+<text class="ad-col" x="640" y="364" text-anchor="start">START</text>
+<text class="ad-col" x="1070" y="364" text-anchor="end">END</text>
+</svg>
+          </div>
+        </article>
+
+        <p class="diagram-disclaimer">Architecture note: These are conceptual, anonymized views based on the standard SAP RAR integration model and the engagement architecture. They intentionally simplify individual interfaces and are not a physical deployment diagram.</p>
+      </div>
+    </section>
+
+    <!-- 03 SOLUTION -->
+    <section class="case-section case-shell" id="design" aria-labelledby="design-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SOLUTION</p>
+        <h2 id="design-title">Designing for the <em>whole revenue lifecycle.</em></h2>
+        <p>The solution had to cover how contracts are created, how obligations are priced and recognized, how the source systems feed revenue accounting, and how legacy data and reconciliation were handled.</p>
+      </div>
+      <div class="solution-list reveal">
+        <article><span>01</span><div><h3>Contract and obligation design</h3><p>Facilitated design workshops, authored functional design documents and ran feasibility analyses against user stories and business requirements. Designed how operational documents become revenue contracts and how performance obligations are identified for each contract item.</p></div></article>
+        <article><span>02</span><div><h3>BRF+ decision logic</h3><p>Designed and maintained complex BRF+ decision tables to automate and standardize revenue accounting, including the assignment of standalone selling prices to performance obligations, in compliance with IFRS 15.</p></div></article>
+        <article><span>03</span><div><h3>BRIM, SD and RAR integration</h3><p>Established real-time integration across SAP BRIM, SD and RAR within a single-system landscape. Orders captured in SAP CRM flow to Convergent Invoicing and FI-CA, where provider contracts are created and revenue accounting items are generated for RAR, while SD supplies sales orders and deliveries for goods.</p></div></article>
+        <article><span>04</span><div><h3>Contract scenarios</h3><p>Supported month-to-month contracts, early cancellation fees, invoice posting and amortization runs within RAR, so that each commercial scenario follows the same revenue model.</p></div></article>
+        <article><span>05</span><div><h3>Data migration and reconciliation</h3><p>Migrated open revenue contracts from legacy systems into SAP S/4HANA, and led reconciliation between the source systems and FI-GL to support accurate financial reporting and audit compliance. Used SAP NetWeaver Business Client (NWBC) to execute, monitor and troubleshoot key RAR processes.</p></div></article>
+        <article><span>06</span><div><h3>FI-CA, training and hypercare</h3><p>Alongside RAR, configured FI-CA clearing rules and BAI2 bank-file processing. Trained end users on RAR and FI-CA, and provided post-go-live hypercare with continuous improvements through minor enhancements and issue resolution.</p></div></article>
+      </div>
+    </section>
+
+    <!-- 04 INTEGRATION -->
+    <section class="case-section case-section-tight case-shell" id="integration" aria-labelledby="integration-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / SYSTEM INTEGRATION</p>
+        <h2 id="integration-title">One revenue model fed by <em>three systems.</em></h2>
+        <p>RAR is updated through revenue accounting items (RAI). Each item type has its own source and trigger, which is what keeps revenue traceable from the order to the ledger.</p>
+      </div>
+      <div class="integration-matrix integration-matrix-words reveal">
+        <div><strong>Order items</strong><span>The contract</span><small>Created from provider contracts and one-off billable items in BRIM, and from sales orders in SD.</small></div>
+        <div><strong>Fulfillment items</strong><span>The obligation met</span><small>Created when an obligation is satisfied: goods delivered, time elapsed or usage consumed.</small></div>
+        <div><strong>Invoice items</strong><span>The billing</span><small>Created from invoicing in Convergent Invoicing and passed to RAR.</small></div>
+        <div><strong>Postings</strong><span>The ledger</span><small>Revenue and cost of fulfilled obligations are posted to the general ledger.</small></div>
+      </div>
+      <div class="provider-groups reveal">
+        <div><span class="meta-label">ORDER CAPTURE</span><p>SAP CRM on HANA</p></div>
+        <div><span class="meta-label">BILLING &amp; RECEIVABLES</span><p>Convergent Invoicing · FI-CA</p></div>
+        <div><span class="meta-label">DELIVERY OF GOODS</span><p>SAP SD</p></div>
+        <div><span class="meta-label">LEDGER</span><p>S/4HANA Finance · FI-GL</p></div>
+      </div>
+    </section>
+
+    <!-- 05 ROLE -->
+    <section class="case-section case-dark" id="role" aria-labelledby="role-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / MY ROLE &amp; CONTRIBUTION</p>
+          <h2 id="role-title">SAP RAR Consultant, <em>from accounting standard to working system.</em></h2>
+          <p>I worked primarily on SAP RAR, alongside FI-CA, within a multi-year greenfield program that modernized the landscape across RAR, BRIM, S/4HANA Finance and master data, and aimed to retire multiple legacy systems.</p>
+        </div>
+        <div class="role-grid reveal">
+          <article><span>01</span><h3>Design and feasibility</h3><p>Facilitated design workshops, authored comprehensive functional design documents and evaluated features through feasibility analyses based on user stories and business requirements.</p></article>
+          <article><span>02</span><h3>Configuration and logic</h3><p>Configured RAR end to end: inbound processing, contract management, revenue accounting items and reconciliation, with BRF+ decision logic to apply IFRS 15 consistently.</p></article>
+          <article><span>03</span><h3>Integration and migration</h3><p>Implemented BRIM, SD and RAR integration in a single-system landscape and migrated open revenue contracts from legacy systems into SAP S/4HANA.</p></article>
+          <article><span>04</span><h3>Enablement and hypercare</h3><p>Trained end users on RAR and FI-CA, then supported hypercare with continuous improvements through minor enhancements and issue resolution.</p></article>
+        </div>
+        <blockquote class="role-quote reveal">&ldquo;My goal was simple to state and hard to deliver: every contract should reach the ledger through the same transparent, standards-compliant path.&rdquo;</blockquote>
+      </div>
+    </section>
+
+    <!-- 06 OUTCOMES -->
+    <section class="case-section case-shell" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / BUSINESS &amp; ACCOUNTING OUTCOMES</p>
+        <h2 id="outcomes-title">Compliance by design. <em>Automation in the logic.</em></h2>
+        <p>The outcomes describe what the implementation delivered: a compliant, automated and reconcilable revenue process.</p>
+      </div>
+
+      <div class="outcome-flagship flagship-word reveal">
+        <div class="flagship-figure">
+          <span class="flagship-tag">Headline outcome · delivered</span>
+          <strong>IFRS 15</strong>
+          <span class="flagship-unit">/ ASC 606 compliant revenue recognition</span>
+        </div>
+        <div class="flagship-copy">
+          <h3>One automated path from contract to ledger.</h3>
+          <p>Contracts, performance obligations, price allocation and recognition are driven by configured BRF+ decision logic and integrated BRIM, SD and RAR processes, so that revenue follows the contract from the order, through billing and fulfillment, to the general ledger.</p>
+          <ul class="flagship-chips" aria-label="Techniques"><li>SAP RAR</li><li>BRF+</li><li>BRIM · SD integration</li></ul>
+        </div>
+      </div>
+
+      <div class="outcome-grid outcome-grid-4 reveal">
+        <article class="outcome-card"><strong>Automated</strong><span>Revenue logic</span><p>BRF+ decision tables automate and standardize revenue accounting across contract types.</p><small>CONFIGURED</small></article>
+        <article class="outcome-card"><strong>Integrated</strong><span>BRIM · SD · RAR</span><p>Real-time integration within a single-system landscape, so revenue follows the order through billing and fulfillment.</p><small>DELIVERED</small></article>
+        <article class="outcome-card"><strong>Migrated</strong><span>Legacy revenue contracts</span><p>Open revenue contracts moved from legacy systems into S/4HANA with data integrity and business continuity.</p><small>DELIVERED</small></article>
+        <article class="outcome-card"><strong>Reconciled</strong><span>Source systems to FI-GL</span><p>Reconciliation between the source systems and the ledger supports accurate reporting and audit compliance.</p><small>IMPROVED</small></article>
+      </div>
+
+      <div class="outcome-context reveal">
+        <p><strong>What changed:</strong> revenue recognition runs through one standard model that is applied automatically, can be monitored in NWBC, and reconciles to the ledger.</p>
+        <p class="outcome-qualifier">This case study focuses on delivered capabilities and compliance rather than quantified business benefits.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="case-section case-section-tight case-shell" id="perspective" aria-labelledby="perspective-title">
+      <div class="closing-panel reveal">
+        <p class="eyebrow">A FINAL PERSPECTIVE</p>
+        <h2 id="perspective-title">Revenue accounting works best when the contract, the invoice and the ledger <em>simply agree.</em></h2>
+        <p>This engagement combined a new accounting standard, a multi-system integration and a large legacy migration into one revenue process. My contribution was to configure and integrate RAR so that complex telecommunications contracts are recognized consistently, automatically and traceably.</p>
+        <div class="closing-actions">
+          <a href="../index.html#contact" class="case-cta">Discuss a similar challenge <span aria-hidden="true">→</span></a>
+          <a href="../index.html#cases" class="case-back-link">Back to cases <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CASE STUDY -->
+    <section class="next-case-section" id="next-case-study" aria-labelledby="next-case-title" hidden>
+      <div class="case-shell">
+        <div class="next-case-inner">
+          <div class="next-case-content">
+            <p class="eyebrow">Continue exploring</p>
+            <span class="next-case-number" id="next-case-number"></span>
+            <h2 id="next-case-title"></h2>
+            <p class="next-case-taxonomy" id="next-case-taxonomy"></p>
+            <p class="next-case-summary" id="next-case-summary"></p>
+            <div class="next-case-platform" id="next-case-platform"></div>
+            <a class="next-case-link" id="next-case-link" href="#">Explore next case study <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="next-case-aside">
+            <span class="meta-label">Project</span>
+            <p id="next-case-project"></p>
+            <span class="meta-label">Role</span>
+            <p id="next-case-role"></p>
+            <span class="meta-label">Platform</span>
+            <p id="next-case-release"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <div class="case-footer-inner">
+      <div class="case-footer-copy">
+        © <span id="case-year">2026</span> Amit Kumar Shaw
+        <span class="case-footer-note">Selected architectural work · Anonymized case study</span>
+      </div>
+      <nav class="case-footer-links" aria-label="Footer navigation">
+        <a href="../thinking.html">Thinking</a>
+        <a href="../index.html#cases">Selected Work</a>
+        <a href="../index.html#contact">Contact</a>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <a href="../privacy.html">Privacy</a>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <div class="case-footer-info">
+          <button type="button" aria-label="Analytics information" aria-describedby="case-analytics-tooltip">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM9.1 12H6.9v-.9h.6V8.3h-.6v-.9h1.6v3.7h.6V12z"/></svg>
+          </button>
+          <span id="case-analytics-tooltip" class="case-footer-tooltip" role="tooltip">This site uses Google Analytics to understand usage patterns. See the Privacy page for details about analytics and your available choices.</span>
+        </div>
+        <span class="case-footer-divider" aria-hidden="true">|</span>
+        <a href="../disclaimer.html">Disclaimer</a>
+        <a href="#top">Top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+<!-- Google Analytics (unchanged from case study 01) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-5BD4LY1CJZ";
+  document.head.appendChild(gaScript);
+  gtag('js', new Date());
+  gtag('config', 'G-5BD4LY1CJZ', { 'anonymize_ip': true });
+</script>
+</body>
+</html>

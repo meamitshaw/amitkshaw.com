@@ -1,0 +1,74 @@
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.site-logo {
+    color: var(--ink);
+    transition: color .2s ease;
+}
+
+.site-logo:hover {
+    color: var(--accent);
+}
+
+.site-nav {
+    background: rgba(238, 242, 239, .88);
+    border-bottom: 1px solid var(--line-light);
+
+    transition:
+        background-color .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.site-nav.nav-scrolled {
+    background: rgba(238, 242, 239, .97);
+    border-bottom: 1px solid var(--line);
+
+    box-shadow:
+        0 8px 24px rgba(24, 37, 35, .07);
+}
+
+.site-nav-inner {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    transition: padding .3s ease;
+}
+
+.site-nav.nav-scrolled .site-nav-inner {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+}
+
+.nav-link {
+    position: relative;
+    color: var(--muted);
+    transition: color .2s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+.nav-link-active {
+    color: var(--accent);
+}
+
+.nav-link-active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -7px;
+
+    height: 1px;
+
+    background: var(--accent);
+}
+
+#mobile-menu {
+    transition: all .3s ease;
+}

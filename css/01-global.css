@@ -1,0 +1,138 @@
+/* =====================================================
+   COLOR SYSTEM
+   ===================================================== */
+
+:root {
+
+    /* Primary Ink */
+    --ink: #182523;
+    --ink-soft: #30413D;
+	--ink-softer: #354640;
+
+    /* Secondary Text */
+    --muted: #687570;
+    --muted-light: #8B9691;
+	--muted-dark: #899690;
+
+    /* Paper / Surfaces */
+    --paper: #EEF2EF;
+    --surface: #E1E8E4;
+	--surface-soft: #DCE4DA;
+    --surface-dark: #D1DCD7;
+	--surface-darker: #899B94;
+
+    /* Dark Surfaces */
+    --dark: #111918;
+    --dark-2: #182320;
+    --dark-3: #24312E;
+
+    /* Accent */
+    --accent: #3F766B;
+    --accent-light: #66988E;
+    --accent-dark: #2B584F;
+
+    /* Text on Dark */
+    --white: #FFFFFF;
+    --dark-text: #EEF2EF;
+    --dark-muted: #A8B3AF;
+
+    /* Borders / Dividers */
+    --line: rgba(24, 37, 35, 0.16);
+    --line-light: rgba(24, 37, 35, 0.08);
+
+    /* Typography */
+    --display: 'DM Serif Display', serif;
+    --body: 'Manrope', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+}
+
+/* =====================================================
+   GLOBAL
+   ===================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 400;
+}
+
+.font-mono {
+    font-family: var(--mono);
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* CARD/HOVER/IMG */
+
+.card-hover {
+    transition: all .3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+}
+
+.group img {
+    transition: transform .4s ease;
+}
+
+.group:hover img {
+    transform: scale(1.03);
+}
+
+[data-aos] {
+    transition-property: transform, opacity !important;
+}
+
+/* Hero Animation */
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-reveal {
+    opacity: 0;
+    animation: heroFadeUp .9s ease forwards;
+}
+
+.delay-1 {
+    animation-delay: .25s;
+}
+
+.delay-2 {
+    animation-delay: .5s;
+}
+
+.delay-3 {
+    animation-delay: .75s;
+}
+
+.delay-4 {
+    animation-delay: 1s;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--white);
+}

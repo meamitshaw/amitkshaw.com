@@ -1,0 +1,803 @@
+/* =========================================================
+   THINKING — EDITORIAL ARCHIVE
+   ========================================================= */
+
+.thinking-section {
+    background: var(--dark-3);
+    color: var(--dark-text);
+}
+
+
+/* =========================================================
+   THINKING HEADER
+   ========================================================= */
+
+.thinking-header {
+    max-width: 820px;
+}
+
+.thinking-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1;
+
+    letter-spacing: .16em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+.thinking-eyebrow::before {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    background: var(--accent-light);
+}
+
+.thinking-title {
+    color: var(--dark-text);
+}
+
+.thinking-title-accent {
+    color: var(--accent-light);
+}
+
+.thinking-intro {
+    max-width: 680px;
+
+    margin-top: 24px;
+
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--dark-muted);
+}
+
+
+/* =========================================================
+   FEATURED THINKING
+   ========================================================= */
+
+.thinking-featured {
+    margin-top: 76px;
+
+    border-top: 1px solid rgba(238, 242, 239, .16);
+    border-bottom: 1px solid rgba(238, 242, 239, .16);
+}
+
+
+.thinking-featured-inner {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(280px, .75fr);
+
+    min-height: 390px;
+}
+
+
+.thinking-featured-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 58px 64px 58px 0;
+
+    border-right:
+        1px solid
+        rgba(238, 242, 239, .16);
+}
+
+
+.thinking-featured-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 58px 0 58px 52px;
+}
+
+
+/* Featured metadata */
+
+.thinking-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .10em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-meta-type {
+    color: var(--accent-light);
+}
+
+
+.thinking-meta-divider {
+    color: rgba(168, 179, 175, .4);
+}
+
+
+/* Featured title */
+
+.thinking-featured-title {
+    max-width: 760px;
+
+    margin-top: 22px;
+
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+
+    line-height: 1.02;
+    letter-spacing: -.025em;
+
+    color: var(--dark-text);
+}
+
+
+.thinking-featured-description {
+    max-width: 620px;
+
+    margin-top: 22px;
+
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.75;
+
+    color: var(--dark-muted);
+}
+
+
+/* Featured CTA */
+
+.thinking-featured-link {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    margin-top: 32px;
+
+    padding-bottom: 7px;
+
+    border-bottom:
+        1px solid
+        var(--accent-light);
+
+    font-family: var(--mono);
+    font-size: 9px;
+
+    letter-spacing: .10em;
+    text-transform: uppercase;
+
+    color: var(--dark-text);
+
+    transition:
+        color .2s ease,
+        border-color .2s ease;
+}
+
+
+.thinking-featured-link i {
+    margin-left: 10px;
+
+    font-size: 8px;
+
+    transition:
+        transform .2s ease;
+}
+
+
+.thinking-featured-link:hover {
+    color: var(--accent-light);
+
+    border-color:
+        var(--dark-text);
+}
+
+
+.thinking-featured-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   FEATURED SIDE — CONTEXT
+   ========================================================= */
+
+.thinking-featured-label {
+    margin-bottom: 24px;
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: var(--muted-light);
+}
+
+
+.thinking-featured-context {
+    font-family: var(--display);
+    font-size: 25px;
+    line-height: 1.2;
+
+    color: var(--dark-text);
+}
+
+
+.thinking-featured-context span {
+    color: var(--accent-light);
+}
+
+
+.thinking-featured-details {
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid
+        rgba(238, 242, 239, .12);
+}
+
+
+.thinking-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 9px 0;
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+
+.thinking-detail-label {
+    color: var(--dark-muted);
+}
+
+
+.thinking-detail-value {
+    text-align: right;
+
+    color: var(--dark-text);
+}
+
+
+/* =========================================================
+   FIVE FORMS
+   ========================================================= */
+
+.thinking-forms {
+    margin-top: 90px;
+}
+
+
+.thinking-section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+    font-family: var(--mono);
+    font-size: 9px;
+
+    letter-spacing: .15em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-section-label::before {
+    content: "";
+
+    width: 22px;
+    height: 1px;
+
+    background: var(--accent-light);
+}
+
+
+.thinking-form-list {
+    border-top:
+        1px solid
+        rgba(238, 242, 239, .16);
+
+    border-bottom:
+        1px solid
+        rgba(238, 242, 239, .16);
+}
+
+
+.thinking-form {
+    display: grid;
+
+    width: 100%;
+
+    grid-template-columns:
+        54px
+        minmax(190px, .65fr)
+        minmax(0, 1fr)
+        24px;
+
+    gap: 24px;
+
+    align-items: center;
+
+    padding: 25px 0;
+
+    /* Button reset */
+    margin: 0;
+
+    border-top: none;
+    border-left: none;
+    border-right: none;
+
+    border-bottom:
+        1px solid
+        rgba(238, 242, 239, .10);
+
+    background: transparent;
+
+    font: inherit;
+    color: inherit;
+
+    text-align: left;
+	text-decoration: none;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    transition:
+        background-color .25s ease,
+        padding .25s ease;
+}
+
+
+
+.thinking-form:last-child {
+    border-bottom: none;
+}
+
+
+.thinking-form:hover {
+    padding-left: 14px;
+    padding-right: 14px;
+
+    background:
+        rgba(238, 242, 239, .025);
+}
+
+
+.thinking-form-number {
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .08em;
+
+    color: var(--accent-light);
+}
+
+
+.thinking-form-title {
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--dark-text);
+}
+
+
+.thinking-form-description {
+    font-family: var(--body);
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-form-arrow {
+    color: var(--accent-light);
+
+    transition:
+        transform .2s ease;
+}
+
+
+.thinking-form:hover .thinking-form-arrow {
+    transform: translateX(4px);
+}
+
+.thinking-form:focus-visible {
+    outline: 1px solid var(--accent-light);
+    outline-offset: -1px;
+}
+
+
+/* =========================================================
+   SELECTED THINKING
+   ========================================================= */
+
+.thinking-selected {
+    margin-top: 90px;
+}
+
+
+.thinking-archive {
+    border-top:
+        1px solid
+        rgba(238, 242, 239, .16);
+}
+
+
+.thinking-article {
+    display: grid;
+
+    grid-template-columns:
+        48px
+        minmax(0, 1fr)
+        minmax(170px, .35fr)
+        20px;
+
+    gap: 24px;
+
+    align-items: center;
+
+    padding: 30px 0;
+
+    border-bottom:
+        1px solid
+        rgba(238, 242, 239, .10);
+
+    transition:
+        background-color .2s ease,
+        padding .2s ease;
+}
+
+
+.thinking-article:hover {
+    padding-left: 12px;
+    padding-right: 12px;
+
+    background:
+        rgba(238, 242, 239, .025);
+}
+
+
+.thinking-article-index {
+    font-family: var(--mono);
+    font-size: 8px;
+
+    color: var(--muted-light);
+}
+
+
+.thinking-article-type {
+    margin-bottom: 8px;
+
+    font-family: var(--mono);
+    font-size: 7px;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    color: var(--accent-light);
+}
+
+
+.thinking-article-title {
+    font-family: var(--display);
+    font-size: 23px;
+    line-height: 1.12;
+
+    color: var(--dark-text);
+}
+
+
+.thinking-article-description {
+    margin-top: 8px;
+
+    max-width: 700px;
+
+    font-family: var(--body);
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-article-meta {
+    font-family: var(--mono);
+    font-size: 7px;
+
+    line-height: 1.8;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-article-arrow {
+    color: var(--accent-light);
+}
+
+
+/* =========================================================
+   ARCHIVE CTA
+   ========================================================= */
+
+.thinking-archive-cta {
+    margin-top: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px solid
+        rgba(238, 242, 239, .16);
+}
+
+
+.thinking-archive-cta p {
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+
+.thinking-archive-link {
+    display: inline-flex;
+    align-items: center;
+
+    padding:
+        13px
+        18px;
+
+    border:
+        1px solid
+        rgba(238, 242, 239, .22);
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .10em;
+    text-transform: uppercase;
+
+    color: var(--dark-text);
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+
+.thinking-archive-link i {
+    margin-left: 10px;
+}
+
+
+.thinking-archive-link:hover {
+    background: var(--accent-dark);
+
+    border-color:
+        var(--accent-light);
+}
+
+
+/* =========================================================
+   EMPTY / LOADING STATE
+   ========================================================= */
+
+.thinking-empty {
+    padding: 35px 0;
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .thinking-featured-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .thinking-featured-main {
+        padding:
+            48px
+            0;
+
+        border-right: none;
+
+        border-bottom:
+            1px solid
+            rgba(238, 242, 239, .12);
+    }
+
+    .thinking-featured-side {
+        padding:
+            40px
+            0;
+    }
+
+    .thinking-form {
+        grid-template-columns:
+            42px
+            1fr
+            24px;
+    }
+
+    .thinking-form-description {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .thinking-form-arrow {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+    }
+
+    .thinking-article {
+        grid-template-columns:
+            40px
+            1fr
+            20px;
+    }
+
+    .thinking-article-meta {
+        grid-column: 2;
+        margin-top: 8px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .thinking-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .thinking-intro {
+        font-size: 14px;
+    }
+
+    .thinking-featured {
+        margin-top: 58px;
+    }
+
+    .thinking-featured-main {
+        padding:
+            38px
+            0;
+    }
+
+    .thinking-featured-side {
+        padding:
+            32px
+            0;
+    }
+
+    .thinking-featured-title {
+        font-size: 2.35rem;
+    }
+
+    .thinking-featured-description {
+        font-size: 13px;
+    }
+
+    .thinking-forms,
+    .thinking-selected {
+        margin-top: 70px;
+    }
+
+    .thinking-form {
+        grid-template-columns:
+            35px
+            1fr
+            18px;
+
+        gap: 12px;
+
+        padding: 21px 0;
+    }
+
+    .thinking-form:hover {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .thinking-form-title {
+        font-size: 13px;
+    }
+
+    .thinking-form-description {
+        font-size: 11px;
+    }
+
+    .thinking-article {
+        grid-template-columns:
+            32px
+            1fr
+            15px;
+
+        gap: 10px;
+
+        padding: 24px 0;
+    }
+
+    .thinking-article:hover {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .thinking-article-title {
+        font-size: 20px;
+    }
+
+    .thinking-article-description {
+        font-size: 10px;
+    }
+
+    .thinking-archive-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+}

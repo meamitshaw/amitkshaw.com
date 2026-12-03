@@ -1,0 +1,100 @@
+/* ==========================================================
+   CASE STUDY 02 — REVENUE ACCOUNTING TRANSFORMATION
+   ADDITIVE stylesheet. Load AFTER 02-case-study-01.css, which
+   supplies every shared component (header, hero, sections,
+   challenge grid, solution list, role, outcomes, footer, next
+   case). This file only adds what case 02 needs.
+   Contents
+     S  Shared fixes (also worth moving into the 01 file)
+     A  Hero / outcome variants for word-based headline results
+     B  Architecture diagram additions
+     C  Integration and outcome grid variants
+   ========================================================== */
+
+
+/* ==========================================================
+   S. SHARED FIXES
+   ========================================================== */
+
+/* Ghost numeral behind the hero is hardcoded as "01" in the 01 file */
+.case-hero::after { content: "02"; }
+
+/* ==========================================================
+   A. WORD-BASED HEADLINE RESULT ("IFRS 15" instead of "7M")
+   ========================================================== */
+
+.aside-result-word p { flex-direction: column; align-items: flex-start; gap: 6px; }
+.aside-result-word strong { font-size: 44px; letter-spacing: -.02em; }
+
+.flagship-word strong {
+  font-size: clamp(52px, 6.8vw, 84px);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+
+/* ==========================================================
+   B. ARCHITECTURE DIAGRAM ADDITIONS
+   ========================================================== */
+
+.ad-panel + .ad-panel { margin-top: 24px; }
+
+.ad-chip-white rect { fill: var(--white); stroke: var(--accent-light); }
+.ad-chip-step rect { fill: var(--white); stroke: var(--accent); stroke-width: 1.4; }
+.ad-chip-step .ad-c { font-size: 12px; fill: var(--ink); }
+
+/* five-step note list under the diagram */
+.ad-points-steps { grid-template-columns: repeat(5, 1fr); }
+
+/* illustrative contract diagram */
+.ad-col {
+  font: 600 10.5px var(--mono);
+  letter-spacing: .1em;
+  fill: var(--case-muted);
+}
+.ad-grid { stroke: var(--line); stroke-width: 1; }
+.ad-seg-1 { fill: var(--accent-dark); }
+.ad-seg-2 { fill: var(--accent); }
+.ad-seg-3 { fill: var(--accent-light); }
+.ad-seg-4 { fill: #A9C6BE; }
+.ad-seg-t  { font: 700 11.5px var(--body); fill: var(--white); }
+.ad-seg-td { font: 700 11.5px var(--body); fill: var(--ink); }
+.ad-tl-tick { stroke: var(--accent-dark); stroke-width: 2.5; stroke-linecap: round; }
+.ad-tl-axis { stroke: var(--case-warm); stroke-width: 1; stroke-dasharray: 3 4; }
+
+@media (max-width: 1000px) {
+  .ad-points-steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .ad-points-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .ad-points-steps { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================
+   C. INTEGRATION AND OUTCOME GRID VARIANTS
+   ========================================================== */
+
+/* word-based tiles instead of big numerals */
+.integration-matrix-words strong {
+  font-size: clamp(26px, 2.7vw, 34px);
+  line-height: 1.1;
+}
+
+/* four outcome cards in one row */
+.outcome-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.outcome-grid-4 .outcome-card { min-height: 236px; padding: 24px 22px 22px; }
+.outcome-grid-4 .outcome-card strong {
+  font-size: clamp(28px, 2.7vw, 36px);
+  line-height: 1.1;
+}
+
+@media (max-width: 1000px) {
+  .outcome-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .outcome-grid-4 { grid-template-columns: 1fr; }
+  .outcome-grid-4 .outcome-card { min-height: 0; }
+}

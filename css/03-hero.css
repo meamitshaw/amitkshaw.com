@@ -1,0 +1,1117 @@
+/* =========================================================
+   HERO — BUSINESS PROCESS ARCHITECTURE
+   ========================================================= */
+
+.hero-architecture {
+  --hero-line: var(--line);
+  --hero-line-strong: rgba(24,37,35,.28);
+  --hero-accent: var(--accent);
+}
+
+/* =========================================================
+   PROCESS MAP
+   ========================================================= */
+
+.hero-process-map {
+
+  position: relative;
+
+  width: 100%;
+
+  max-width: 640px;
+
+  margin-left: auto;
+
+  padding: 44px 0 30px 20px;
+
+}
+
+
+/* =========================================================
+   PROCESS FLOW
+   ========================================================= */
+
+.hero-process-flow {
+
+  position: relative;
+  padding-left: 28px;
+
+}
+
+
+/* =========================================================
+   ARCHITECTURE SPINE
+   ========================================================= */
+
+.hero-process-flow::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 5px;
+
+  top: 19px;
+
+  bottom: 58px;
+
+  width: 1px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      var(--hero-line-strong) 8%,
+      var(--hero-line-strong) 92%,
+      transparent
+    );
+
+}
+
+
+/* =========================================================
+   TRANSACTION PULSE
+   ========================================================= */
+
+.hero-process-flow::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 1px;
+
+  top: 19px;
+
+  width: 9px;
+
+  height: 46px;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(63,118,107,0.05) 15%,
+      rgba(63,118,107,0.85) 50%,
+      rgba(63,118,107,0.05) 85%,
+      transparent 100%
+    );
+
+  filter: blur(1.5px);
+
+  animation:
+    transactionPulse 4.8s
+    cubic-bezier(.45,0,.55,1)
+    infinite;
+
+}
+
+
+
+/* =========================================================
+   PULSE MOTION
+   ========================================================= */
+
+@keyframes transactionPulse {
+
+  0% {
+
+    top: 19px;
+
+    opacity: 0;
+
+  }
+
+  8% {
+
+    opacity: .9;
+
+  }
+
+  50% {
+
+    opacity: 1;
+
+  }
+
+  88% {
+
+    opacity: .9;
+
+  }
+
+  100% {
+
+    top: calc(100% - 104px);
+
+    opacity: 0;
+
+  }
+
+}
+
+
+/* =========================================================
+   PROCESS STEP
+   ========================================================= */
+
+.hero-process-step {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 42px 1fr auto;
+
+  align-items: center;
+
+  gap: 15px;
+
+  min-height: 63px;
+
+  padding: 10px 13px 10px 0;
+
+  border-bottom:
+    1px solid
+    var(--hero-line);
+
+}
+
+
+/* Node marker */
+
+.hero-process-number {
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 11px;
+
+  height: 11px;
+
+  margin-left: -28px;
+
+  border-radius: 50%;
+
+  border:
+    2px solid
+    var(--hero-accent);
+
+  background:
+    var(--paper);
+
+  box-shadow:
+    0 0 0 4px
+    rgba(63,118,107,.07);
+
+  font-size: 0;
+
+  animation:
+    architectureNodePulse 4.8s
+    cubic-bezier(.45,0,.55,1)
+    infinite;
+
+}
+
+@keyframes architectureNodePulse {
+
+  0%,
+  100% {
+
+    background: var(--paper);
+
+    box-shadow:
+      0 0 0 4px
+      rgba(63,118,107,.07);
+
+  }
+
+  4% {
+
+    background: var(--paper);
+
+    box-shadow:
+      0 0 0 4px
+      rgba(63,118,107,.07);
+
+  }
+
+  7% {
+
+    background: var(--hero-accent);
+
+    box-shadow:
+      0 0 0 5px
+      rgba(63,118,107,.16);
+
+  }
+
+  11% {
+
+    background: var(--paper);
+
+    box-shadow:
+      0 0 0 4px
+      rgba(63,118,107,.07);
+
+  }
+
+}
+
+/* =========================================================
+   TRANSACTION STAGE TIMING
+   ========================================================= */
+
+.hero-process-step-1 .hero-process-number {
+  animation-delay: 0.35s;
+}
+
+.hero-process-step-2 .hero-process-number {
+  animation-delay: 1.05s;
+}
+
+.hero-process-step-3 .hero-process-number {
+  animation-delay: 1.75s;
+}
+
+.hero-process-step-4 .hero-process-number {
+  animation-delay: 2.45s;
+}
+
+.hero-process-step-5 .hero-process-number {
+  animation-delay: 3.15s;
+}
+
+.hero-process-step-6 .hero-process-number {
+  animation-delay: 3.85s;
+}
+
+
+/* =========================================================
+   FINANCIAL TRUTH — FINAL STATE
+   ========================================================= */
+
+.hero-financial-marker {
+
+  width: 9px;
+
+  height: 9px;
+
+  border-radius: 50%;
+
+  background:
+    var(--hero-accent);
+
+  box-shadow:
+    0 0 0 5px
+    rgba(63,118,107,.09);
+
+  animation:
+    financialTruthPulse 4.8s
+    cubic-bezier(.45,0,.55,1)
+    infinite;
+
+  animation-delay: 4.25s;
+
+}
+
+
+@keyframes financialTruthPulse {
+
+  0%,
+  100% {
+
+    transform: scale(1);
+
+    box-shadow:
+      0 0 0 5px
+      rgba(63,118,107,.09);
+
+  }
+
+  10% {
+
+    transform: scale(1.25);
+
+    box-shadow:
+      0 0 0 7px
+      rgba(63,118,107,.16);
+
+  }
+
+  22% {
+
+    transform: scale(1);
+
+    box-shadow:
+      0 0 0 5px
+      rgba(63,118,107,.09);
+
+  }
+
+}
+
+
+/* =========================================================
+   PROCESS CONTENT
+   ========================================================= */
+
+.hero-process-title {
+
+  font-family:
+    var(--body);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  letter-spacing: -.01em;
+
+  color:
+    var(--ink);
+
+}
+
+
+.hero-process-desc {
+
+  margin-top: 3px;
+
+  font-family:
+    var(--body);
+
+  font-size: 11px;
+
+  color:
+    var(--muted);
+
+}
+
+
+/* =========================================================
+   TECHNOLOGY LABEL
+   ========================================================= */
+
+.hero-tech {
+
+  padding:
+    4px
+    7px;
+
+  border:
+    1px solid
+    var(--line);
+
+  background:
+    rgba(238,242,239,.72);
+
+  font-family:
+    var(--mono);
+
+  font-size: 7px;
+
+  letter-spacing: .06em;
+
+  text-transform: uppercase;
+
+  color:
+    var(--muted);
+
+  white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   CONNECTOR
+   ========================================================= */
+
+.hero-process-connector {
+
+  position: relative;
+
+  width: 1px;
+
+  height: 17px;
+
+  margin-left: -23px;
+
+  background:
+    var(--hero-line-strong);
+
+}
+
+
+/* =========================================================
+   FINAL FINANCIAL TRUTH
+   ========================================================= */
+
+.hero-financial-truth {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 16px 1fr auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 17px;
+
+  padding:
+    15px
+    15px;
+
+  border:
+    1px solid
+    var(--hero-accent);
+
+  background:
+    rgba(63,118,107,.055);
+
+}
+
+
+.hero-financial-title {
+
+  font-family:
+    var(--body);
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color:
+    var(--ink);
+
+}
+
+
+.hero-financial-desc {
+
+  margin-top: 3px;
+
+  font-family:
+    var(--mono);
+
+  font-size: 7px;
+
+  letter-spacing: .08em;
+
+  text-transform: uppercase;
+
+  color:
+    var(--muted);
+
+}
+
+/* =========================================================
+   PROCESS CAPTION
+   ========================================================= */
+
+.hero-process-caption {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 22px;
+
+  padding-left: 28px;
+
+  font-family:
+    var(--mono);
+
+  font-size: 7px;
+
+  letter-spacing: .09em;
+
+  color:
+    var(--muted-light);
+
+}
+
+
+.hero-process-caption i {
+
+  width: 14px;
+
+  height: 1px;
+
+  background:
+    var(--line);
+
+}
+
+
+/* =========================================================
+   DOMAIN / TECHNOLOGY
+   ========================================================= */
+
+.hero-meta {
+
+  max-width: 1180px;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+}
+
+
+.hero-meta-row {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 30px;
+
+}
+
+
+.hero-meta-row-tech {
+
+  margin-top: 12px;
+
+}
+
+
+.hero-meta-label {
+
+  min-width: 72px;
+
+  font-family:
+    var(--mono);
+
+  font-size: 8px;
+
+  letter-spacing: .15em;
+
+  text-transform: uppercase;
+
+  color:
+    var(--muted-light);
+
+}
+
+
+.hero-meta-values {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: var(--ink-soft);
+
+}
+
+
+.hero-meta-values b {
+
+  font-weight: 400;
+
+  color: var(--accent-light);
+
+  opacity: .8;
+
+}
+
+.hero-meta-tech {
+
+  font-size: 10px;
+
+  font-family:
+    var(--mono);
+
+}
+
+
+/* =========================================================
+   PROOF GRID
+   ========================================================= */
+
+.hero-proof-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  margin-top: 24px;
+
+  padding-top: 21px;
+
+  border-top:
+    1px solid
+    var(--line);
+
+}
+
+
+.hero-proof-item {
+
+  text-align: center;
+
+  padding:
+    0
+    15px;
+
+  border-right:
+    1px solid
+    var(--line);
+
+}
+
+
+.hero-proof-item:last-child {
+
+  border-right: none;
+
+}
+
+
+.hero-proof-item strong {
+
+  display: block;
+
+  font-family:
+    var(--display);
+
+  font-size: 25px;
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  color:
+    var(--ink);
+
+}
+
+
+.hero-proof-item span {
+
+  display: block;
+
+  margin-top: 6px;
+
+  font-family:
+    var(--mono);
+
+  font-size: 7px;
+
+  line-height: 1.45;
+
+  letter-spacing: .09em;
+
+  text-transform: uppercase;
+
+  color:
+    var(--muted);
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .hero-process-map {
+
+    max-width: 600px;
+
+  }
+
+  .hero-control-layer {
+
+    right: -10px;
+
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 1023px) {
+
+  .hero-architecture {
+
+    margin-top: 25px;
+
+  }
+
+  .hero-process-map {
+
+    margin-left: 0;
+
+    margin-right: auto;
+
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .hero-architecture {
+
+    min-height: auto;
+
+  }
+
+
+  .hero-process-map {
+
+    padding:
+      38px
+      0
+      20px;
+
+  }
+
+
+  .hero-process-flow {
+
+    padding-left: 22px;
+
+  }
+
+
+  .hero-process-flow::before {
+
+    left: 3px;
+
+  }
+
+
+  .hero-process-step {
+
+    grid-template-columns:
+      28px
+      1fr;
+
+    gap: 8px;
+
+    padding-right: 0;
+
+  }
+
+
+  .hero-process-number {
+
+    margin-left: -22px;
+
+  }
+
+
+  .hero-tech {
+
+    grid-column: 2;
+
+    justify-self: start;
+
+    margin-top: -4px;
+
+  }
+
+
+  .hero-process-title {
+
+    font-size: 14px;
+
+  }
+
+
+  .hero-process-desc {
+
+    font-size: 10px;
+
+  }
+
+  .hero-process-caption {
+
+    flex-wrap: wrap;
+
+    padding-left: 0;
+
+    line-height: 1.8;
+
+  }
+
+
+  .hero-meta-row {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+  }
+
+
+  .hero-meta-values {
+
+    justify-content: flex-start;
+
+    gap: 8px;
+
+  }
+
+
+  .hero-proof-grid {
+
+    grid-template-columns:
+      1fr 1fr;
+
+    row-gap: 20px;
+
+  }
+
+
+  .hero-proof-item:nth-child(2) {
+
+    border-right: none;
+
+  }
+
+
+  .hero-proof-item:nth-child(3) {
+
+    border-right: 1px solid var(--line);
+
+  }
+
+.hero-process-flow::after {
+
+  left: -1px;
+
+  height: 38px;
+
+  animation-duration: 7s;
+
+}
+
+@keyframes transactionPulse {
+
+  0% {
+
+    top: 19px;
+
+    opacity: 0;
+
+  }
+
+  8% {
+
+    opacity: .9;
+
+  }
+
+  50% {
+
+    opacity: 1;
+
+  }
+
+  88% {
+
+    opacity: .9;
+
+  }
+
+  100% {
+
+    top: calc(100% - 96px);
+
+    opacity: 0;
+
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE TRANSACTION STAGE TIMING
+   Mobile rows are taller because technology labels
+   move beneath the process description.
+   ========================================================= */
+
+.hero-process-number {
+
+  animation-duration: 7s;
+
+}
+
+
+/* Stage 01 */
+
+.hero-process-step-1 .hero-process-number {
+  animation-delay: 0.35s;
+}
+
+
+/* Stage 02 */
+
+.hero-process-step-2 .hero-process-number {
+  animation-delay: 1.45s;
+}
+
+
+/* Stage 03 */
+
+.hero-process-step-3 .hero-process-number {
+  animation-delay: 2.55s;
+}
+
+
+/* Stage 04 */
+
+.hero-process-step-4 .hero-process-number {
+  animation-delay: 3.65s;
+}
+
+
+/* Stage 05 */
+
+.hero-process-step-5 .hero-process-number {
+  animation-delay: 4.75s;
+}
+
+
+/* Stage 06 */
+
+.hero-process-step-6 .hero-process-number {
+  animation-delay: 5.85s;
+}
+
+
+/* Final Financial Truth */
+
+.hero-financial-marker {
+
+  animation-duration: 7s;
+
+  animation-delay: 6.35s;
+
+}
+  
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-reveal {
+
+    opacity: 1;
+
+    animation: none;
+
+  }
+
+  .hero-process-flow::after {
+
+    animation: none;
+
+    opacity: 0;
+
+  }
+
+  .hero-process-number {
+
+    animation: none;
+
+  }
+
+  .hero-financial-marker {
+
+    animation: none;
+
+  }
+
+}
+
+
+	/* Hero Color */
+.hero-title {
+    color: var(--ink);
+}
+
+.hero-title-muted {
+    color: var(--muted);
+}
+
+.hero-title-accent {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+}
+
+.hero-description strong,
+.hero-description .emphasis {
+    color: var(--ink);
+}
+
+.hero-cta-primary {
+    background: var(--ink);
+    color: var(--dark-text);
+
+    transition:
+        background-color .2s ease;
+}
+
+.hero-cta-primary:hover {
+    background: var(--ink-soft);
+}
+
+.hero-cta-secondary {
+    color: var(--ink);
+
+    border:
+        1px solid
+        var(--line);
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+.hero-cta-secondary:hover {
+    background: var(--surface);
+
+    border-color:
+        rgba(24, 37, 35, .30);
+}

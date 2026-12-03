@@ -1,0 +1,160 @@
+/* =========================================================
+   THINKING FOOTER
+   One compact legal footer for every Thinking page (articles,
+   guides, decisions). The generated Note and Guest Perspective
+   pages use the same design.
+
+     © 2026 Amit Kumar Shaw       Thinking | Cases | Contact   Privacy | (i) | Disclaimer
+
+   Added to the pages by update-thinking-footers.mjs.
+   ========================================================= */
+
+.tf-footer {
+    background: var(--dark-3, #24312E);
+
+    border-top: 1px solid rgba(238, 242, 239, .12);
+}
+
+.tf-footer *,
+.tf-footer *::before,
+.tf-footer *::after {
+    box-sizing: border-box;
+}
+
+.tf-footer-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    width: min(1220px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+.tf-footer-copy,
+.tf-footer .tf-footer-link,
+.tf-footer-sep {
+    font-family: var(--mono, "IBM Plex Mono", monospace);
+    font-size: 9px;
+    line-height: 1.2;
+
+    letter-spacing: .04em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    color: var(--dark-muted, #A8B3AF);
+}
+
+.tf-footer-links {
+    display: flex;
+
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: .75rem;
+}
+
+.tf-footer .tf-footer-link {
+    transition: color .2s ease;
+}
+
+.tf-footer .tf-footer-link:hover {
+    color: var(--dark-text, #EEF2EF);
+}
+
+.tf-footer-sep {
+    opacity: .4;
+}
+
+.tf-footer-gap {
+    width: .5rem;
+}
+
+.tf-analytics {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+}
+
+.tf-analytics__trigger {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 10px;
+    min-height: 10px;
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 9px;
+
+    color: var(--dark-muted, #A8B3AF);
+
+    cursor: pointer;
+
+    transition: color .2s ease;
+}
+
+.tf-analytics__trigger:hover,
+.tf-analytics__trigger:focus-visible {
+    color: var(--dark-text, #EEF2EF);
+}
+
+.tf-analytics__tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + .5rem);
+
+    z-index: 50;
+
+    width: 16rem;
+
+    padding: .5rem .75rem;
+
+    border-radius: .5rem;
+
+    background: var(--dark-3, #24312E);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
+
+    font-family: var(--body, "Manrope", sans-serif);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+
+    color: var(--dark-muted, #A8B3AF);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .2s ease;
+}
+
+.tf-analytics:hover .tf-analytics__tooltip,
+.tf-analytics:focus-within .tf-analytics__tooltip,
+.tf-analytics__trigger[aria-expanded="true"] + .tf-analytics__tooltip {
+    opacity: 1;
+}
+
+@media (max-width: 760px) {
+
+    .tf-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tf-footer-links {
+        justify-content: flex-start;
+    }
+}

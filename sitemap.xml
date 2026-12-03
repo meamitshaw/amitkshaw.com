@@ -1,206 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-<loc>https://amitkshaw.com/</loc>
-<priority>1.0</priority>
-</url>
-
-<url>
-<loc>https://amitkshaw.com/resources.html</loc>
-<priority>0.9</priority>
-</url>
-
-<url>
-<loc>https://amitkshaw.com/interests.html</loc>
-<priority>0.9</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/vertex-integration-with-sap-brim.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/sap-rar-integration-with-brim.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/realtime-processing-in-sap-fica.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/sap-credit-management-integration-with-sap-brim.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/ifrs15-recognition-rar.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/brim-daas.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/brim-invoice-adjustment.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/digital-business-models.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/evolution-of-sap-brim.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/whats-new-in-sap-brim-2022.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/whats-new-in-sap-brim-2021.html</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/designing-vendor-invoice-recording-and-reconciliation-for-sap-brim-partner-settlement.html</loc>
-  <lastmod>2026-05-09</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/resources/from-commercial-subscription-to-technical-entitlement.html</loc>
-  <lastmod>2026-09-21</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=prr-e6-4-4-2-atlantic</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=prr-s2-6-8-6-turbine-power</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=tank-engine</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=geared-steam-locomotive-collection</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=switcher-locomotives</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=ddc-standard</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=ddc-decoder</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=digital-command-control-system</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=cfo-ai-playbook-for-sap-s4hana</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=bridging-the-divide-between-ai-and-erp-for-real-value</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=ai-driven-erp-system-in-finance</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=alaska-usa-perspective</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=denver-to-las-vegas-journey-perspective</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=tokyo-japan-perspective</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=kyoto-japan-perspective</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/interests.html?item=colorado-usa-perspective</loc>
-  <lastmod>2026-03-26</lastmod>
-  <priority>0.7</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/privacy.html</loc>
-  <lastmod>2026-03-31</lastmod>
-  <priority>0.3</priority>
-</url>
-
-<url>
-  <loc>https://amitkshaw.com/disclaimer.html</loc>
-  <lastmod>2026-03-31</lastmod>
-  <priority>0.3</priority>
-</url>
-
+  <url><loc>https://www.amitkshaw.com/</loc></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/digital-command-control-system/</loc><lastmod>2026-01-09</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/dcc-standard/</loc><lastmod>2025-12-19</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/dcc-decoder/</loc><lastmod>2025-12-05</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/switcher-locomotives/</loc><lastmod>2025-11-27</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/geared-steam-locomotive-collection/</loc><lastmod>2025-10-31</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/tank-engine/</loc><lastmod>2025-10-27</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/prr-s2-6-8-6-turbine-power/</loc><lastmod>2025-10-10</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/model-railroading/prr-e6-4-4-2-atlantic/</loc><lastmod>2023-08-02</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/ai-finance/cfo-ai-playbook-for-sap-s4hana/</loc><lastmod>2026-04-17</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/ai-finance/bridging-the-divide-between-ai-and-erp-for-real-value/</loc><lastmod>2026-01-09</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/ai-finance/ai-driven-erp-system-in-finance/</loc><lastmod>2026-01-01</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/travel/alaska-usa-perspective/</loc><lastmod>2025-08-31</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/travel/denver-to-las-vegas-journey-perspective/</loc><lastmod>2024-08-31</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/travel/tokyo-japan-perspective/</loc><lastmod>2024-04-15</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/travel/kyoto-japan-perspective/</loc><lastmod>2024-04-10</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/off-the-clock/travel/colorado-usa-perspective/</loc><lastmod>2024-02-25</lastmod></url>
+  <url><loc>https://www.amitkshaw.com/thinking.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/privacy.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/disclaimer.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/cases/software-subscription-brim.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/cases/telco-erp-transformation.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/cases/telecom-rar-transformation.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/architecture-notes-configuration-ownership.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/brim-daas.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/brim-invoice-adjustment.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/designing-vendor-invoice-recording-and-reconciliation-for-sap-brim-partner-settlement.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/digital-business-models.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/evolution-of-sap-brim.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/fi-ca-vs-fi-ar.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/from-commercial-subscription-to-technical-entitlement.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/ifrs15-recognition-rar.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/realtime-processing-in-sap-fica.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/sap-credit-management-integration-with-sap-brim.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/sap-rar-integration-with-brim.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/whats-new-in-sap-brim-2021.html</loc></url>
+  <url><loc>https://www.amitkshaw.com/thinking/whats-new-in-sap-brim-2022.html</loc></url>
 </urlset>

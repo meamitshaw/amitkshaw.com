@@ -1,0 +1,1138 @@
+/* =========================================================
+   OFF THE CLOCK — ITEM (Model Railroading page + modal)
+   Shared by the standalone page and the dialog on the hub.
+   Loads after offclock-hub.css (tokens, nav, footer, reset).
+   ========================================================= */
+
+.oc-body--light {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.oc-item-page {
+    padding: 130px 0 90px;
+
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.oc-breadcrumb--light {
+    flex-wrap: wrap;
+
+    margin-bottom: 36px;
+
+    color: #566560;
+}
+
+.oc-breadcrumb--light a:hover,
+.oc-breadcrumb--light [aria-current] {
+    color: var(--ink);
+}
+
+.oc-breadcrumb--light span[aria-hidden] {
+    color: rgba(86, 101, 96, .5);
+}
+
+
+/* =========================================================
+   ITEM
+   ========================================================= */
+
+.oc-item {
+    --oc-ink: var(--ink);
+    --oc-muted: #566560;
+    --oc-line: var(--line);
+    --oc-accent: var(--accent-dark);
+
+    color: var(--ink);
+}
+
+.oc-item .oc-kicker {
+    margin-bottom: 18px;
+
+    color: #566560;
+}
+
+.oc-item .oc-kicker::before {
+    background: var(--accent);
+}
+
+.oc-item-title {
+    max-width: 980px;
+
+    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    line-height: 1.04;
+
+    letter-spacing: -.03em;
+
+    color: var(--ink);
+}
+
+.oc-item-head {
+    margin-bottom: 40px;
+}
+
+
+/* ---------- Gallery ---------- */
+
+.oc-gallery {
+    position: relative;
+
+    outline-offset: 4px;
+}
+
+.oc-gallery-stage {
+    display: grid;
+
+    gap: 14px;
+}
+
+.oc-gallery-slide {
+    position: relative;
+
+    margin: 0;
+
+    background: var(--dark);
+}
+
+.oc-gallery-slide img,
+.oc-gallery-slide video {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.oc-gallery-slide figcaption {
+    padding: 10px 14px;
+
+    background: var(--surface-darker);
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    color: #566560;
+}
+
+/* With JavaScript the slides become a carousel */
+.js .oc-gallery-stage {
+    display: block;
+
+    /* tall enough to show the photo, short enough that the story
+       starts near the fold */
+    height: clamp(320px, 62vh, 680px);
+
+    background: var(--dark);
+
+    overflow: hidden;
+}
+
+.js .oc-gallery-slide {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+}
+
+.js .oc-gallery-slide.is-current {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.js .oc-gallery-slide img,
+.js .oc-gallery-slide video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.js .oc-gallery-slide figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: rgba(17, 25, 24, .78);
+
+    color: var(--dark-text);
+}
+
+.oc-gallery-ui {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-top: 12px;
+}
+
+.oc-gallery-thumbs {
+    display: flex;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    overflow-x: auto;
+
+    padding-bottom: 4px;
+}
+
+.oc-gallery-thumb {
+    position: relative;
+
+    flex: 0 0 auto;
+
+    width: 84px;
+    height: 58px;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    background: var(--surface-darker);
+
+    cursor: pointer;
+
+    opacity: .62;
+
+    overflow: hidden;
+
+    transition:
+        opacity .2s ease,
+        border-color .2s ease;
+}
+
+.oc-gallery-thumb:hover {
+    opacity: 1;
+}
+
+.oc-gallery-thumb.is-current {
+    border-color: var(--accent);
+
+    opacity: 1;
+}
+
+.oc-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.oc-gallery-thumb span {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--dark);
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    color: var(--dark-text);
+}
+
+.oc-gallery-controls {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+}
+
+.oc-gallery-count {
+    min-width: 64px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .1em;
+    text-align: center;
+
+    color: #566560;
+}
+
+.oc-gallery-btn {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--line);
+    border-radius: 2px;
+
+    background: transparent;
+
+    font-family: var(--mono);
+    font-size: 14px;
+
+    color: var(--ink);
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.oc-gallery-btn:hover {
+    border-color: var(--ink);
+
+    background: var(--ink);
+
+    color: var(--dark-text);
+}
+
+.oc-gallery-btn:focus-visible,
+.oc-gallery-thumb:focus-visible,
+.oc-gallery:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Spec plate + story ---------- */
+
+.oc-item-grid {
+    display: grid;
+
+    grid-template-columns:
+        280px
+        minmax(0, 700px);
+
+    gap: 80px;
+
+    margin-top: 72px;
+}
+
+.oc-item-aside {
+    align-self: start;
+
+    position: sticky;
+    top: 110px;
+}
+
+.oc-plate-label {
+    display: block;
+
+    margin-bottom: 14px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: #5A6862;
+}
+
+.oc-plate {
+    margin: 0;
+
+    border-top: 2px solid var(--accent);
+}
+
+.oc-plate div {
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.oc-plate dt {
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    color: #5A6862;
+}
+
+.oc-plate dd {
+    margin: 4px 0 0;
+
+    font-size: 14px;
+    line-height: 1.45;
+
+    color: var(--ink);
+}
+
+.oc-item-story {
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.oc-item-story p + p {
+    margin-top: 20px;
+}
+
+.oc-item-lede {
+    margin-bottom: 36px !important;
+
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    line-height: 1.38;
+
+    letter-spacing: -.01em;
+}
+
+.oc-item-lede.is-long {
+    font-family: var(--body);
+    font-size: 1.2rem;
+    line-height: 1.75;
+}
+
+
+/* ---------- Pager ---------- */
+
+.oc-item-pager {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    margin-top: 80px;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.oc-item-pager a {
+    display: block;
+
+    padding: 26px 24px 28px 0;
+}
+
+.oc-item-pager a + a {
+    padding: 26px 0 28px 24px;
+
+    border-left: 1px solid var(--line);
+
+    text-align: right;
+}
+
+.oc-item-pager span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: #5A6862;
+}
+
+.oc-item-pager strong {
+    display: block;
+
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: var(--ink);
+
+    transition: color .2s ease;
+}
+
+.oc-item-pager a:hover strong {
+    color: var(--accent-dark);
+}
+
+
+/* =========================================================
+   MODAL (hub)
+   ========================================================= */
+
+.oc-modal {
+    width: min(1240px, calc(100% - 3rem));
+    max-width: none;
+    height: calc(100% - 3rem);
+    max-height: none;
+
+    margin: auto;
+    padding: 0;
+
+    border: none;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    overflow: hidden;
+}
+
+.oc-modal::backdrop {
+    background: rgba(17, 25, 24, .82);
+
+    backdrop-filter: blur(4px);
+}
+
+.oc-modal[open] {
+    animation: oc-modal-in .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+@keyframes oc-modal-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.oc-modal-scroll {
+    height: 100%;
+
+    padding: 64px 56px 56px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+.oc-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    z-index: 2;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--line);
+    border-radius: 2px;
+
+    background: var(--surface);
+
+    font-family: var(--mono);
+    font-size: 16px;
+
+    color: var(--ink);
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+.oc-modal-close:hover {
+    background: var(--ink);
+
+    color: var(--dark-text);
+}
+
+.oc-modal-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.oc-modal .oc-item-title {
+    font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.oc-modal .oc-item-aside {
+    position: static;
+}
+
+.oc-modal-loading {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: #566560;
+}
+
+body.oc-modal-open {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .oc-item-grid {
+        grid-template-columns: minmax(0, 700px);
+
+        gap: 40px;
+    }
+
+    .oc-item-aside {
+        position: static;
+    }
+
+    .oc-plate {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 0 24px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .oc-item-page {
+        padding: 190px 0 64px;
+    }
+
+    .oc-item-story {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .js .oc-gallery-stage {
+        height: auto;
+
+        aspect-ratio: 4 / 3;
+    }
+
+    .oc-modal {
+        width: 100%;
+        height: 100%;
+    }
+
+    .oc-modal-scroll {
+        padding: 64px 20px 40px;
+    }
+
+    .oc-gallery-ui {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    .oc-gallery-controls {
+        justify-content: space-between;
+    }
+
+    .oc-gallery-thumb {
+        width: 68px;
+        height: 48px;
+    }
+
+    .oc-item-pager {
+        grid-template-columns: 1fr;
+    }
+
+    .oc-item-pager a + a {
+        padding: 24px 0 26px;
+
+        border-left: none;
+        border-top: 1px solid var(--line);
+
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .oc-modal[open] {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   TRAVEL (story viewer + field note)
+   Dark and immersive. The seasonal tint from the data
+   (spring, summer, autumn, winter) colours the progress bars.
+   ========================================================= */
+
+.oc-item-page--dark {
+    padding: 130px 0 90px;
+
+    background: var(--dark-3);
+    color: var(--dark-text);
+}
+
+.oc-trip {
+    --wash: #6f8ea3;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    gap: 64px;
+
+    align-items: start;
+
+    color: var(--dark-text);
+}
+
+.oc-trip[data-theme="spring"] { --wash: #c79aa6; }
+.oc-trip[data-theme="summer"] { --wash: #d8b258; }
+.oc-trip[data-theme="autumn"] { --wash: #c9744a; }
+.oc-trip[data-theme="winter"] { --wash: #86a6ba; }
+
+.oc-trip .oc-kicker {
+    margin-bottom: 20px;
+
+    color: var(--dark-muted);
+}
+
+.oc-trip .oc-kicker::before {
+    background: var(--wash);
+}
+
+
+/* ---------- Viewer ---------- */
+
+.oc-trip-viewer {
+    position: sticky;
+    top: 100px;
+
+    height: min(78vh, 780px);
+
+    background: #0b100f;
+
+    overflow: hidden;
+
+    outline-offset: 4px;
+}
+
+.oc-trip-viewer:focus-visible {
+    outline: 2px solid var(--accent-light);
+}
+
+.oc-trip-stage {
+    display: grid;
+
+    gap: 12px;
+}
+
+.oc-trip .oc-gallery-slide {
+    background: #0b100f;
+}
+
+.oc-trip .oc-gallery-slide figcaption {
+    background: var(--dark);
+
+    color: var(--dark-muted);
+}
+
+.js .oc-trip-stage {
+    display: block;
+
+    position: absolute;
+    inset: 0;
+}
+
+.js .oc-trip .oc-gallery-slide {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+}
+
+.js .oc-trip .oc-gallery-slide.is-current {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.js .oc-trip .oc-gallery-slide img,
+.js .oc-trip .oc-gallery-slide video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.oc-trip-viewer::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 120px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(11, 16, 15, .78),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+.oc-trip-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 3;
+
+    display: flex;
+
+    gap: 3px;
+
+    margin: 0;
+    padding: 12px 12px 0;
+
+    list-style: none;
+}
+
+.oc-trip-progress li {
+    position: relative;
+
+    flex: 1 1 0;
+
+    height: 18px;
+
+    padding: 7px 0;
+
+    cursor: pointer;
+}
+
+.oc-trip-progress li::before {
+    content: "";
+
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: rgba(238, 242, 239, .28);
+}
+
+.oc-trip-progress .fill {
+    position: absolute;
+    top: 7px;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--wash);
+}
+
+@keyframes oc-fill {
+
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+/* Tap zones: left third goes back, the rest goes forward */
+.oc-trip-zone {
+    position: absolute;
+    top: 34px;
+    bottom: 64px;
+
+    z-index: 2;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.oc-trip-zone--prev {
+    left: 0;
+
+    width: 34%;
+}
+
+.oc-trip-zone--next {
+    right: 0;
+
+    width: 66%;
+}
+
+.oc-trip-zone:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: -3px;
+}
+
+.oc-trip-bar {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.oc-trip-bar-group {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.oc-trip-btn {
+    min-width: 42px;
+    height: 36px;
+
+    padding: 0 12px;
+
+    border: 1px solid rgba(238, 242, 239, .35);
+    border-radius: 2px;
+
+    background: rgba(11, 16, 15, .55);
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    color: var(--dark-text);
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+.oc-trip-btn:hover {
+    border-color: var(--dark-text);
+
+    background: rgba(11, 16, 15, .85);
+}
+
+.oc-trip-btn:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+.oc-trip-btn[hidden] {
+    display: none;
+}
+
+.oc-trip-count {
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .12em;
+
+    color: var(--dark-text);
+}
+
+
+/* ---------- Field note ---------- */
+
+.oc-trip-title {
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    line-height: 1.02;
+
+    letter-spacing: -.03em;
+
+    color: var(--dark-text);
+}
+
+.oc-trip-lesson {
+    margin-top: 18px !important;
+
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.3;
+
+    color: var(--wash);
+}
+
+.oc-trip-date {
+    display: block;
+
+    margin-top: 16px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: var(--dark-muted);
+}
+
+.oc-trip-story {
+    margin-top: 40px;
+    padding-top: 36px;
+
+    border-top: 1px solid rgba(238, 242, 239, .14);
+
+    font-size: 17px;
+    line-height: 1.85;
+
+    color: var(--dark-text);
+}
+
+.oc-trip-story p + p {
+    margin-top: 20px;
+}
+
+.oc-trip-lede {
+    margin-bottom: 28px !important;
+
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    line-height: 1.4;
+
+    letter-spacing: -.01em;
+}
+
+.oc-trip-lede.is-long {
+    font-family: var(--body);
+    font-size: 1.15rem;
+    line-height: 1.75;
+}
+
+.oc-trip .oc-item-pager {
+    margin-top: 56px;
+
+    border-color: rgba(238, 242, 239, .14);
+}
+
+.oc-trip .oc-item-pager a + a {
+    border-color: rgba(238, 242, 239, .14);
+}
+
+.oc-trip .oc-item-pager span {
+    color: var(--dark-muted);
+}
+
+.oc-trip .oc-item-pager strong {
+    color: var(--dark-text);
+}
+
+.oc-trip .oc-item-pager a:hover strong {
+    color: var(--wash);
+}
+
+
+/* ---------- Dark modal for travel ---------- */
+
+.oc-modal[data-kind="trip"] {
+    background: var(--dark-3);
+    color: var(--dark-text);
+}
+
+.oc-modal[data-kind="trip"] .oc-modal-close {
+    border-color: rgba(238, 242, 239, .3);
+
+    background: rgba(11, 16, 15, .7);
+
+    color: var(--dark-text);
+}
+
+.oc-modal[data-kind="trip"] .oc-modal-close:hover {
+    background: var(--dark-text);
+
+    color: var(--dark-3);
+}
+
+.oc-modal[data-kind="trip"] .oc-modal-loading {
+    color: var(--dark-muted);
+}
+
+.oc-modal[data-kind="trip"] .oc-modal-scroll {
+    padding-top: 72px;
+}
+
+.oc-modal .oc-trip-viewer {
+    top: 0;
+
+    height: min(74vh, 760px);
+}
+
+
+@media (max-width: 1100px) {
+
+    .oc-trip {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 40px;
+    }
+
+    .oc-trip-viewer,
+    .oc-modal .oc-trip-viewer {
+        position: relative;
+        top: auto;
+
+        height: min(72vh, 640px);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .oc-item-page--dark {
+        padding: 190px 0 64px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .oc-trip-viewer,
+    .oc-modal .oc-trip-viewer {
+        height: min(68vh, 520px);
+    }
+
+    .oc-trip-story {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .oc-trip-progress .fill {
+        animation: none !important;
+    }
+}

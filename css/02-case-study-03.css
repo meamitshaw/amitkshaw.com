@@ -1,0 +1,65 @@
+/* ==========================================================
+   CASE STUDY 03: SUBSCRIPTION / BRIM TRANSFORMATION
+   ADDITIVE stylesheet. Load order on this page:
+     01-global.css, 02-case-study-01.css, 02-case-study-02.css,
+     02-case-study-03.css
+   02-case-study-02.css supplies shared variants (word-based
+   headline result, 4-up outcome grid, word tiles, shared fixes).
+   This file only adds what case 03 needs.
+   ========================================================== */
+
+/* Ghost numeral behind the hero */
+.case-hero::after { content: "03"; }
+
+/* Pricing-factor diagram (illustrative offer) */
+.ad-opt rect { fill: var(--white); stroke: var(--line); stroke-width: 1; }
+.ad-opt-sel rect { fill: var(--accent); stroke: var(--accent-dark); stroke-width: 1; }
+.ad-opt-t { font: 600 11.5px var(--body); fill: var(--ink-soft); }
+.ad-opt-v { font: 600 11.5px var(--mono); fill: var(--case-muted); }
+.ad-opt-t-sel { font: 700 11.5px var(--body); fill: var(--white); }
+.ad-opt-v-sel { font: 700 11.5px var(--mono); fill: var(--white); }
+.ad-big { font: 400 40px var(--display); fill: var(--ink); letter-spacing: -.02em; }
+.ad-big-em { font: 400 40px var(--display); fill: var(--accent-dark); letter-spacing: -.02em; }
+.ad-op { font: 400 30px var(--display); fill: var(--accent); }
+.ad-block rect { fill: var(--white); stroke: var(--line); stroke-width: 1; }
+.ad-block-out rect { fill: #F2F8F6; stroke: var(--accent); stroke-width: 2; }
+.ad-note-t { font: 500 11.5px var(--body); fill: var(--ink-soft); }
+.ad-note-h { font: 600 10.5px var(--mono); letter-spacing: .1em; fill: var(--accent-dark); }
+
+/* Aspiration to architecture strip (challenge section) */
+.aspire {
+  margin-top: 26px;
+  padding: 24px 28px 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.aspire-title { margin-bottom: 18px; font-size: 14px; color: var(--case-muted); }
+.aspire-title span {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 11px var(--mono);
+  letter-spacing: .16em;
+  color: var(--accent);
+}
+.aspire-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.aspire-grid > div { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px 0; }
+.aspire-grid > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.aspire-grid em {
+  font: normal 600 11px var(--mono);
+  letter-spacing: .14em;
+  color: var(--case-muted);
+}
+.aspire-want { font-size: 13px; line-height: 1.55; color: var(--case-muted); }
+.aspire-grid strong { font-size: 14px; line-height: 1.55; font-weight: 700; color: var(--ink); }
+.aspire-grid strong::before { content: "\2193\00a0\00a0"; color: var(--accent); }
+
+@media (max-width: 1000px) {
+  .aspire-grid { grid-template-columns: repeat(2, 1fr); }
+  .aspire-grid > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 640px) {
+  .aspire { padding: 20px 16px 8px; }
+  .aspire-grid { grid-template-columns: 1fr; }
+  .aspire-grid > div,
+  .aspire-grid > div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+}

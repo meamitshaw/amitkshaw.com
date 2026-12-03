@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!-- Pre-rendered by prerender-thinking.mjs. Edit the page source or js/data/articles.js, then run the script again. -->
+<html lang="en"><head><title>SAP S/4HANA BRIM Integration with Vertex Tax Solution | Article &amp; Publication</title>
+<meta name="description" content="Handling global taxation complexities and automated tax calculations in high-volume subscription environments." id="meta-description">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SAP S/4HANA BRIM Integration with Vertex Tax Solution" id="og-title">
+<meta property="og:description" content="Handling global taxation complexities and automated tax calculations in high-volume subscription environments." id="og-description">
+<meta property="og:image" content="https://www.amitkshaw.com/thinking/assets/articles/brim-vertex.jpg" id="og-image">
+<meta property="og:url" content="https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html" id="og-url">
+<meta property="og:site_name" content="Amit Kumar Shaw">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAP S/4HANA BRIM Integration with Vertex Tax Solution" id="twitter-title">
+<meta name="twitter:description" content="Handling global taxation complexities and automated tax calculations in high-volume subscription environments." id="twitter-description">
+<meta name="twitter:image" content="https://www.amitkshaw.com/thinking/assets/articles/brim-vertex.jpg" id="twitter-image">
+<link rel="canonical" href="https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html">
+<script type="application/ld+json" id="article-schema">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SAP S/4HANA BRIM Integration with Vertex Tax Solution","description":"Handling global taxation complexities and automated tax calculations in high-volume subscription environments.","author":{"@type":"Person","name":"Amit Kumar Shaw"},"publisher":{"@type":"Person","name":"Amit Kumar Shaw"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html"},"url":"https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html","keywords":"SAP BRIM, Vertex Tax, Vertex Tax Solution, SAP Tax Integration, SAP BRIM Integration with Vertex, SAP S/4HANA Integration with Vertex, SAP Billing, BRIM Architecture","image":"https://www.amitkshaw.com/thinking/assets/articles/brim-vertex.jpg","timeRequired":"PT4M","datePublished":"2023-01-31","dateModified":"2023-01-31"}</script>
+<script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Vertex Tax Solution?","acceptedAnswer":{"@type":"Answer","text":"Vertex is a third-party tax engine that integrates with SAP to calculate indirect taxes like VAT, GST, and sales tax automatically."}},{"@type":"Question","name":"Why integrate SAP BRIM with Vertex?","acceptedAnswer":{"@type":"Answer","text":"To enable accurate, automated tax calculation and ensure compliance across complex billing and subscription scenarios."}},{"@type":"Question","name":"How is tax calculated in SAP BRIM with Vertex?","acceptedAnswer":{"@type":"Answer","text":"Tax is calculated during order capture (estimated tax) and finalized during invoicing in FI-CA."}},{"@type":"Question","name":"What data is required for tax calculation?","acceptedAnswer":{"@type":"Answer","text":"Key inputs include product type, customer details, tax registration, and location data such as ship-to and bill-to addresses."}},{"@type":"Question","name":"What determines taxability in this integration?","acceptedAnswer":{"@type":"Answer","text":"Taxability is based on “What, Where, and Who”—covering product, location, and customer attributes."}},{"@type":"Question","name":"What is the role of Vertex Accelerator?","acceptedAnswer":{"@type":"Answer","text":"It collects required transaction data from SAP and sends it to Vertex for tax calculation."}},{"@type":"Question","name":"Does this integration support global tax compliance?","acceptedAnswer":{"@type":"Answer","text":"Yes, it supports multiple tax regimes including VAT, GST, and sales tax across jurisdictions."}},{"@type":"Question","name":"Can this handle complex billing scenarios?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is designed for subscription, usage-based, and bundled service models."}},{"@type":"Question","name":"Is tax calculated in real time?","acceptedAnswer":{"@type":"Answer","text":"Yes, tax calculation happens in near real time during order processing and invoicing."}},{"@type":"Question","name":"What are the key benefits of this integration?","acceptedAnswer":{"@type":"Answer","text":"Improved accuracy, automated compliance, reduced manual effort, and seamless integration within the Quote-to-Cash process."}}]}</script>
+<script type="application/ld+json" id="article-breadcrumb-schema">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.amitkshaw.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://www.amitkshaw.com/thinking/"},{"@type":"ListItem","position":3,"name":"SAP S/4HANA BRIM Integration with Vertex Tax Solution","item":"https://www.amitkshaw.com/thinking/vertex-integration-with-sap-brim.html"}]}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google / Bing / Yandex Site Verification -->
+<meta name="google-site-verification" content="RAnfqnGJUVRSYyk5dLMN1EYz30sf9PEhcmC2HPdIJug">
+<meta name="msvalidate.01" content="963ef1c87bbfda62af735dc044b34f87">
+<meta name="yandex-verification" content="18f28b733a1a954b">
+<meta name="keywords" content="" id="meta-keywords">
+<!-- OpenGraph -->
+<!-- Twitter / X -->
+<!-- Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+	tailwind.config = {
+	  theme: {
+		extend: {
+			fontFamily: {
+				sans: ['Manrope', 'sans-serif'],
+				display: ['DM Serif Display', 'serif'],
+				mono: ['IBM Plex Mono', 'monospace']
+			}
+		}
+	  }
+	}
+  </script>
+<!-- Global Design System -->
+<link rel="stylesheet" href="../css/01-global.css">
+<!-- Site Design System -->
+<link rel="stylesheet" href="../css/03-bridge.css">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<!-- Scroll Animations -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<!-- Existing Article Data and Scripts -->
+<script src="../js/data/articles.js" defer=""></script>
+<script src="../js/non-data/bridgeScripts.js" defer=""></script>
+<!-- Structured Data -->
+<link rel="stylesheet" href="../css/thinking-footer.css">
+</head>
+
+<body id="top">
+
+  <!-- READING PROGRESS -->
+  <div id="progress-bar" aria-hidden="true" style="width: 0%;"></div>
+
+<!-- =====================================================
+     EDITORIAL JOURNAL NAVIGATION
+     ===================================================== -->
+
+<nav class="journal-nav" aria-label="Main navigation">
+  <div class="journal-shell flex justify-between items-center">
+
+    <!-- Author / Home -->
+    <a href="../index.html" class="site-logo font-display text-xl font-normal tracking-tight" aria-label="Amit Kumar Shaw — Home">
+      AMIT KUMAR SHAW
+    </a>
+
+    <!-- Editorial Context -->
+    <div class="journal-nav-context flex items-center gap-3">
+      <a href="../thinking.html" class="journal-nav-section">
+        Thinking
+      </a>
+
+      <span class="journal-nav-separator" aria-hidden="true">/</span>
+
+      <span class="journal-nav-type" aria-current="page">
+        Article &amp; Publication
+      </span>
+    </div>
+
+  </div>
+</nav>
+
+
+  <!-- BREADCRUMB -->
+  <div class="journal-shell pt-7 pb-8">
+    <nav class="journal-breadcrumb flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="../index.html" class="transition">Home</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <a href="../thinking.html" class="transition">Thinking</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <span id="breadcrumb-title" class="breadcrumb-current" aria-current="page">SAP S/4HANA BRIM Integration with Vertex Tax Solution</span>
+    </nav>
+  </div>
+
+  <!-- ARTICLE -->
+  <main class="max-w-7xl mx-auto px-6 pt-14 md:pt-20">
+
+    <div class="journal-layout">
+
+      <!-- MAIN CONTENT -->
+      <article class="journal-main" id="article-content">
+
+        <!-- EDITORIAL HEADER -->
+        <header>
+
+          <div class="article-kicker">
+            <span class="article-kicker-label">Article &amp; Publication</span>
+            <span class="article-kicker-divider" aria-hidden="true"></span>
+            <span class="article-kicker-label">Expanded Edition</span>
+          </div>
+
+          <h1 id="bridge-title">SAP S/4HANA BRIM Integration with Vertex Tax Solution</h1>
+
+          <!-- Optional editorial summary.
+               Populate later from article data if desired. -->
+          <div id="article-deck" class="article-deck">Handling global taxation complexities and automated tax calculations in high-volume subscription environments.</div>
+
+          <!-- CATEGORY AND TAGS -->
+			<div class="article-meta-row">
+
+			  <div id="bridge-tags" class="article-taxonomy" aria-label="Article categories and topics"><span class="tag-category">Taxation</span><div class="tag-topics" aria-label="Article topics"><span class="tag-topic">SAP BRIM</span><span class="tag-topic">Others</span></div></div>
+
+			  <div id="reading-time">
+				<i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
+				<span>4 mins read</span>
+			  </div>
+
+			</div>
+
+          <p id="bridge-source">Originally published on Acuiti Labs · Written and expanded by Amit Kumar Shaw</p>
+
+        </header>
+
+        <!-- PUBLICATION HISTORY -->
+        <section class="provenance-panel" aria-labelledby="provenance-heading">
+
+          <h2 id="provenance-heading" class="provenance-heading">
+            Publication history
+          </h2>
+
+          <!-- Original publication -->
+          <div class="provenance-entry">
+
+            <div class="provenance-icon">
+              <i class="far fa-file-alt" aria-hidden="true"></i>
+            </div>
+
+            <div>
+              <p class="provenance-step">01 / Original publication</p>
+
+              <p class="provenance-title">
+                Originally written by Amit Kumar Shaw
+              </p>
+
+              <p class="provenance-description">
+                First published on
+                <a id="original-publication-link" href="https://www.acuitilabs.com/sap-brim-integration-with-vertex-tax-solution/" target="_blank" rel="noopener noreferrer">
+                  <span id="original-publication-name">Acuiti Labs</span>
+                </a>.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Editorial development connector -->
+          <div class="provenance-connector" aria-hidden="true">
+            <span>Further developed and expanded</span>
+          </div>
+
+          <!-- Expanded edition -->
+          <div class="provenance-entry">
+
+            <div class="provenance-icon provenance-icon-current">
+              <i class="fas fa-book-open" aria-hidden="true"></i>
+            </div>
+
+            <div>
+              <p class="provenance-step">02 / Expanded edition</p>
+
+              <p class="provenance-title">
+                Expanded by Amit Kumar Shaw
+              </p>
+
+              <p class="provenance-description">
+                Revisited, developed further, and presented in this expanded
+                edition on this website.
+              </p>
+            </div>
+
+          </div>
+
+          <p class="provenance-note">
+            Originally published elsewhere. Written and subsequently expanded
+            by Amit Kumar Shaw.
+          </p>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <div id="bridge-intro"><p>Indirect taxes like sales tax, VAT, and GST are a key compliance requirement for any business selling goods and services. For organizations using SAP BRIM, accurately calculating and reporting these indirect taxes can be complex, especially across multiple jurisdictions and transaction types.</p><p>While SAP provides native tax calculation options, the demand for precise, scalable tax compliance often leads businesses to integrate with a third‑party tax engine like Vertex.</p></div>
+
+        <!-- DYNAMIC ARTICLE SECTIONS -->
+        <div id="bridge-sections"><h2 id="what-vertex-tax-solution-does" data-aos="fade-up" data-aos-offset="80"><i class="fas fa-chart-column" aria-hidden="true"></i><span>What Vertex Tax Solution Does</span></h2><p>Vertex Tax Solution is an external tax calculation engine that integrates with SAP BRIM to automate tax determination and calculation based on transaction data such as order details, invoice dates, company codes, and customer tax information. It determines the correct taxes based on jurisdiction, product taxability, and customer attributes, then returns results back to SAP for compliance and reporting.</p><p>This solution supports multiple deployment models (cloud, on‑premise, hybrid) and helps enterprises reduce manual effort, improve tax accuracy, and stay audit‑ready.</p><h2 id="how-integration-works" data-aos="fade-up" data-aos-offset="80"><i class="fas fa-arrows-rotate" aria-hidden="true"></i><span>How Integration Works</span></h2><p>The SAP BRIM–Vertex integration follows a structured flow within SAP S/4HANA:</p><ul><li>Subscription Order Management (SOM): Captures orders and triggers estimated tax calculation</li><li>Vertex Accelerator (within SAP): Collects transaction data and sends it to Vertex</li><li>Vertex Tax Engine: Determines tax jurisdiction, calculates tax, and returns results</li><li>FI-CA (Invoicing): Performs final tax calculation during billing</li></ul><p>Tax is calculated twice:</p><ol><li>Estimated Tax: During order capture</li><li>Final Tax: During invoicing</li></ol><p>This ensures accuracy and compliance across the entire billing lifecycle.</p><h2 id="when-should-you-use" data-aos="fade-up" data-aos-offset="80"><i class="fas fa-circle-check" aria-hidden="true"></i><span>When Should You Use?</span></h2><ul><li>Operate in multiple tax jurisdictions with complex regulations</li><li>Require accurate, external tax calculation</li><li>Manage subscription, usage-based, or bundled services</li><li>Need automated tax compliance and reporting</li><li>Want to reduce manual errors in tax processing</li></ul><h2 id="learn-more" data-aos="fade-up" data-aos-offset="80"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Learn More</span></h2><p>Drawing on my experience integrating SAP BRIM with external tax solutions like Vertex, I’ve shared key insights to help you streamline tax compliance and minimize revenue risk in your order-to-cash process. Check out the full article for a deeper dive.</p></div>
+
+        <!-- ORIGINAL PUBLICATION CTA -->
+        <section class="original-article-cta" aria-labelledby="original-cta-title">
+
+          <p class="original-article-cta-label">
+            Continue to the original publication
+          </p>
+
+          <h2 id="original-cta-title" class="original-article-cta-title">
+            Read the original edition
+          </h2>
+
+          <p class="original-article-cta-copy">
+            Explore the original article as it first appeared in its
+            external publication.
+          </p>
+
+          <a id="bridge-full-link" href="https://www.acuitilabs.com/sap-brim-integration-with-vertex-tax-solution/" target="_blank" rel="noopener noreferrer" style="display: inline-flex;">
+            Visit original publication
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+
+        </section>
+
+      </article>
+
+      <!-- SIDEBAR -->
+      <aside class="journal-aside" aria-label="Article navigation and frequently asked questions" data-aos="fade-left" data-aos-offset="100" data-aos-duration="700">
+
+        <div class="journal-aside-inner">
+
+          <!-- TABLE OF CONTENTS -->
+          <section class="aside-panel" aria-labelledby="toc-heading">
+
+            <div id="toc-header" class="aside-heading" role="button" tabindex="0" aria-expanded="true" aria-controls="toc-content">
+
+              <h2 id="toc-heading">On this page</h2>
+
+              <i id="toc-toggle-icon" class="fas fa-chevron-down text-xs text-[var(--muted)] transition-transform duration-300" aria-hidden="true"></i>
+
+            </div>
+
+            <div id="toc-content" style="max-height: 350px;">
+
+              <div class="toc-progress-track" aria-hidden="true">
+                <div id="toc-progress" style="width: 0%;"></div>
+              </div>
+
+              <div class="aside-scroll-controls">
+                <button id="toc-up" type="button" aria-label="Scroll contents up" disabled="" aria-disabled="true">
+                  <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                </button>
+
+                <button id="toc-down" type="button" aria-label="Scroll contents down" disabled="" aria-disabled="true">
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <nav id="toc-list" aria-label="Article sections"><a href="#what-vertex-tax-solution-does" data-target="what-vertex-tax-solution-does" class="active" aria-current="location">What Vertex Tax Solution Does</a><a href="#how-integration-works" data-target="how-integration-works">How Integration Works</a><a href="#when-should-you-use" data-target="when-should-you-use">When Should You Use?</a><a href="#learn-more" data-target="learn-more">Learn More</a></nav>
+
+            </div>
+
+          </section>
+
+          <!-- FREQUENTLY ASKED QUESTIONS -->
+          <section class="aside-panel" aria-labelledby="faq-heading">
+
+            <div id="faq-header" class="aside-heading" role="button" tabindex="0" aria-expanded="true" aria-controls="faq-content">
+
+              <h2 id="faq-heading">Questions Architects Ask</h2>
+
+              <i id="faq-toggle-icon" class="fas fa-chevron-down text-xs text-[var(--muted)] transition-transform duration-300" aria-hidden="true"></i>
+
+            </div>
+
+            <div id="faq-content" style="max-height: 452px;">
+
+              <div class="mb-5">
+                <input type="search" id="faq-search" placeholder="Search questions..." aria-label="Search frequently asked questions">
+              </div>
+
+              <div class="aside-scroll-controls">
+                <button id="faq-up" type="button" aria-label="Scroll questions up" disabled="" aria-disabled="true">
+                  <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                </button>
+
+                <button id="faq-down" type="button" aria-label="Scroll questions down" aria-disabled="false">
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div id="faq-scroll" style="overflow-y: auto;">
+                <div id="faq-items"><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-0">1. What is Vertex Tax Solution?</button><p class="faq-answer" id="faq-answer-0" hidden="">Vertex is a third-party tax engine that integrates with SAP to calculate indirect taxes like VAT, GST, and sales tax automatically.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">2. Why integrate SAP BRIM with Vertex?</button><p class="faq-answer" id="faq-answer-1" hidden="">To enable accurate, automated tax calculation and ensure compliance across complex billing and subscription scenarios.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">3. How is tax calculated in SAP BRIM with Vertex?</button><p class="faq-answer" id="faq-answer-2" hidden="">Tax is calculated during order capture (estimated tax) and finalized during invoicing in FI-CA.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">4. What data is required for tax calculation?</button><p class="faq-answer" id="faq-answer-3" hidden="">Key inputs include product type, customer details, tax registration, and location data such as ship-to and bill-to addresses.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">5. What determines taxability in this integration?</button><p class="faq-answer" id="faq-answer-4" hidden="">Taxability is based on “What, Where, and Who”—covering product, location, and customer attributes.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5">6. What is the role of Vertex Accelerator?</button><p class="faq-answer" id="faq-answer-5" hidden="">It collects required transaction data from SAP and sends it to Vertex for tax calculation.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-6">7. Does this integration support global tax compliance?</button><p class="faq-answer" id="faq-answer-6" hidden="">Yes, it supports multiple tax regimes including VAT, GST, and sales tax across jurisdictions.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-7">8. Can this handle complex billing scenarios?</button><p class="faq-answer" id="faq-answer-7" hidden="">Yes, it is designed for subscription, usage-based, and bundled service models.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-8">9. Is tax calculated in real time?</button><p class="faq-answer" id="faq-answer-8" hidden="">Yes, tax calculation happens in near real time during order processing and invoicing.</p></div><div><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-9">10. What are the key benefits of this integration?</button><p class="faq-answer" id="faq-answer-9" hidden="">Improved accuracy, automated compliance, reduced manual effort, and seamless integration within the Quote-to-Cash process.</p></div></div>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+
+<!-- RELATED ARTICLES -->
+<section class="related-section max-w-7xl mx-auto px-6" aria-labelledby="related-heading" data-aos="fade-up">
+
+	<div class="continue-reading-header">
+
+	  <!-- Top row: Back to Thinking -->
+	  <div class="continue-reading-top">
+		<a href="../thinking.html" class="back-thinking-link">
+		  <span>Back to Thinking</span>
+		  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+		</a>
+	  </div>
+
+	  <!-- Bottom row: Continue Reading + horizontal line -->
+	  <div class="continue-reading-main">
+		<h2 id="related-heading" class="related-heading">
+		  Continue Reading
+		</h2>
+
+		<div class="continue-reading-line" aria-hidden="true"></div>
+	  </div>
+
+	</div>
+
+  <div id="related-list" class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-6 items-stretch"><a href="/thinking/brim-invoice-adjustment.html" class="related-card group p-2 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100"><img src="https://www.amitkshaw.com/assets/articles/brim-invoice-adjustment.jpg" alt="Streamlining Tax Compliance with SAP BRIM: Exploring the Invoice Adjustment Request" loading="lazy" decoding="async" class="related-image w-full h-40 object-cover mb-5"><div class="related-body"><div class="related-meta flex items-center justify-between gap-3 mb-4 min-w-0"><span class="related-category shrink-0">Taxation</span><div class="related-tags flex items-center justify-end gap-x-2 min-w-0 overflow-hidden"><span class="related-tag whitespace-nowrap">SAP BRIM</span></div></div><h3 class="mb-3 transition-colors">Streamlining Tax Compliance with SAP BRIM: Exploring the Invoice Adjustment Request</h3><p class="related-description text-sm text-[var(--muted)] leading-7 line-clamp-3">Simplify tax compliance with SAP S/4HANA BRIM. Correct invoices, adjust taxes instantly, and maintain clear audit trails — all without reversing the original invoice.</p></div><div class="related-footer mt-6 pt-4 border-t border-[var(--line-light)] flex items-center justify-between gap-3"><span class="related-source font-mono text-[9px] text-[var(--muted-light)] uppercase tracking-[.06em]"><i class="fab fa-linkedin mr-2" aria-hidden="true"></i>LinkedIn</span><span class="related-read text-xs font-semibold">Read <span class="related-arrow inline-block ml-1 transition-transform">→</span></span></div></a><a href="/thinking/brim-daas.html" class="related-card group p-2 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200"><img src="https://www.amitkshaw.com/assets/articles/brim-daas.jpg" alt="An introduction to Equipment Integration (Device-as-a-Service)" loading="lazy" decoding="async" class="related-image w-full h-40 object-cover mb-5"><div class="related-body"><div class="related-meta flex items-center justify-between gap-3 mb-4 min-w-0"><span class="related-category shrink-0">Integration</span><div class="related-tags flex items-center justify-end gap-x-2 min-w-0 overflow-hidden"><span class="related-tag whitespace-nowrap">SAP BRIM</span><span class="related-tag whitespace-nowrap">· Others</span></div></div><h3 class="mb-3 transition-colors">An introduction to Equipment Integration (Device-as-a-Service)</h3><p class="related-description text-sm text-[var(--muted)] leading-7 line-clamp-3">Simplify Device‑as‑a‑Service for Enterprise — Automate Equipment Integration, Activation, and Billing with SAP BRIM.</p></div><div class="related-footer mt-6 pt-4 border-t border-[var(--line-light)] flex items-center justify-between gap-3"><span class="related-source font-mono text-[9px] text-[var(--muted-light)] uppercase tracking-[.06em]"><i class="fas fa-globe mr-2" aria-hidden="true"></i>Acuiti Labs</span><span class="related-read text-xs font-semibold">Read <span class="related-arrow inline-block ml-1 transition-transform">→</span></span></div></a><a href="/thinking/sap-rar-integration-with-brim.html" class="related-card group p-2 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300"><img src="https://www.amitkshaw.com/assets/articles/sap-rar-brim.jpg" alt="IFRS-15 Compliance: SAP RAR Integration with SAP BRIM" loading="lazy" decoding="async" class="related-image w-full h-40 object-cover mb-5"><div class="related-body"><div class="related-meta flex items-center justify-between gap-3 mb-4 min-w-0"><span class="related-category shrink-0">Integration</span><div class="related-tags flex items-center justify-end gap-x-2 min-w-0 overflow-hidden"><span class="related-tag whitespace-nowrap">SAP BRIM</span><span class="related-tag whitespace-nowrap">· SAP RAR</span></div></div><h3 class="mb-3 transition-colors">IFRS-15 Compliance: SAP RAR Integration with SAP BRIM</h3><p class="related-description text-sm text-[var(--muted)] leading-7 line-clamp-3">Architecting the flow between subscription billing and revenue recognition engines to ensure IFRS 15 compliance.</p></div><div class="related-footer mt-6 pt-4 border-t border-[var(--line-light)] flex items-center justify-between gap-3"><span class="related-source font-mono text-[9px] text-[var(--muted-light)] uppercase tracking-[.06em]"><i class="fas fa-globe mr-2" aria-hidden="true"></i>Acuiti Labs</span><span class="related-read text-xs font-semibold">Read <span class="related-arrow inline-block ml-1 transition-transform">→</span></span></div></a></div>
+</section>
+
+
+
+  <!-- FLOATING BACK TO TOP -->
+  <button id="floating-top" class="fixed bottom-6 right-6 w-11 h-11 flex items-center justify-center rounded-lg shadow-lg transition-all duration-300 opacity-0 pointer-events-none" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <i class="fas fa-arrow-up text-sm"></i>
+  </button>
+  
+
+  <!-- Legal footer -->
+<footer class="tf-footer">
+  <div class="tf-footer-inner">
+
+    <div class="tf-footer-copy">© 2026 Amit Kumar Shaw</div>
+
+    <div class="tf-footer-links">
+
+      <a href="../thinking.html" class="tf-footer-link">Thinking</a>
+      <span class="tf-footer-sep" aria-hidden="true">|</span>
+      <a href="../index.html#cases" class="tf-footer-link">Cases</a>
+      <span class="tf-footer-sep" aria-hidden="true">|</span>
+      <a href="../index.html#contact" class="tf-footer-link">Contact</a>
+
+      <span class="tf-footer-gap" aria-hidden="true"></span>
+
+      <a href="../privacy.html" class="tf-footer-link">Privacy</a>
+
+      <span class="tf-footer-sep" aria-hidden="true">|</span>
+
+      <div class="tf-analytics">
+        <button type="button" class="tf-analytics__trigger" aria-label="Analytics information" aria-describedby="tf-analytics-tooltip" aria-expanded="false">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        </button>
+        <span id="tf-analytics-tooltip" class="tf-analytics__tooltip" role="tooltip">
+          This site uses Google Analytics to understand usage patterns. See the Privacy page for details about analytics and your available choices.
+        </span>
+      </div>
+
+      <span class="tf-footer-sep" aria-hidden="true">|</span>
+
+      <a href="../disclaimer.html" class="tf-footer-link">Disclaimer</a>
+
+    </div>
+
+  </div>
+</footer>
+<script>
+(function () {
+  var t = document.querySelector(".tf-analytics__trigger");
+  if (!t) { return; }
+  t.addEventListener("click", function (e) {
+    e.stopPropagation();
+    t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") === "true" ? "false" : "true");
+  });
+  document.addEventListener("click", function () { t.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { t.setAttribute("aria-expanded", "false"); } });
+})();
+</script>
+
+  <!-- GOOGLE ANALYTICS -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src =
+      "https://www.googletagmanager.com/gtag/js?id=G-5BD4LY1CJZ";
+
+    document.head.appendChild(gaScript);
+
+    gtag("js", new Date());
+
+    gtag("config", "G-5BD4LY1CJZ", {
+      anonymize_ip: true
+    });
+  </script>
+<script type="application/json" id="prerender-shell">{"breadcrumb-title":"","article-content":"\n\n        \u003c!-- EDITORIAL HEADER -->\n        \u003cheader>\n\n          \u003cdiv class=\"article-kicker\">\n            \u003cspan class=\"article-kicker-label\">Article &amp; Publication\u003c/span>\n            \u003cspan class=\"article-kicker-divider\" aria-hidden=\"true\">\u003c/span>\n            \u003cspan class=\"article-kicker-label\">Expanded Edition\u003c/span>\n          \u003c/div>\n\n          \u003ch1 id=\"bridge-title\">\u003c/h1>\n\n          \u003c!-- Optional editorial summary.\n               Populate later from article data if desired. -->\n          \u003cdiv id=\"article-deck\" class=\"article-deck\" hidden=\"\">\u003c/div>\n\n          \u003c!-- CATEGORY AND TAGS -->\n\t\t\t\u003cdiv class=\"article-meta-row\">\n\n\t\t\t  \u003cdiv id=\"bridge-tags\" class=\"article-taxonomy\" aria-label=\"Article categories and topics\">\u003c/div>\n\n\t\t\t  \u003cdiv id=\"reading-time\">\n\t\t\t\t\u003ci class=\"fas fa-clock-rotate-left\" aria-hidden=\"true\">\u003c/i>\n\t\t\t\t\u003cspan>\u003c/span>\n\t\t\t  \u003c/div>\n\n\t\t\t\u003c/div>\n\n          \u003cp id=\"bridge-source\">\u003c/p>\n\n        \u003c/header>\n\n        \u003c!-- PUBLICATION HISTORY -->\n        \u003csection class=\"provenance-panel\" aria-labelledby=\"provenance-heading\">\n\n          \u003ch2 id=\"provenance-heading\" class=\"provenance-heading\">\n            Publication history\n          \u003c/h2>\n\n          \u003c!-- Original publication -->\n          \u003cdiv class=\"provenance-entry\">\n\n            \u003cdiv class=\"provenance-icon\">\n              \u003ci class=\"far fa-file-alt\" aria-hidden=\"true\">\u003c/i>\n            \u003c/div>\n\n            \u003cdiv>\n              \u003cp class=\"provenance-step\">01 / Original publication\u003c/p>\n\n              \u003cp class=\"provenance-title\">\n                Originally written by Amit Kumar Shaw\n              \u003c/p>\n\n              \u003cp class=\"provenance-description\">\n                First published on\n                \u003ca id=\"original-publication-link\" href=\"#\" target=\"_blank\" rel=\"noopener noreferrer\">\n                  \u003cspan id=\"original-publication-name\">the original publication\u003c/span>\n                \u003c/a>.\n              \u003c/p>\n            \u003c/div>\n\n          \u003c/div>\n\n          \u003c!-- Editorial development connector -->\n          \u003cdiv class=\"provenance-connector\" aria-hidden=\"true\">\n            \u003cspan>Further developed and expanded\u003c/span>\n          \u003c/div>\n\n          \u003c!-- Expanded edition -->\n          \u003cdiv class=\"provenance-entry\">\n\n            \u003cdiv class=\"provenance-icon provenance-icon-current\">\n              \u003ci class=\"fas fa-book-open\" aria-hidden=\"true\">\u003c/i>\n            \u003c/div>\n\n            \u003cdiv>\n              \u003cp class=\"provenance-step\">02 / Expanded edition\u003c/p>\n\n              \u003cp class=\"provenance-title\">\n                Expanded by Amit Kumar Shaw\n              \u003c/p>\n\n              \u003cp class=\"provenance-description\">\n                Revisited, developed further, and presented in this expanded\n                edition on this website.\n              \u003c/p>\n            \u003c/div>\n\n          \u003c/div>\n\n          \u003cp class=\"provenance-note\">\n            Originally published elsewhere. Written and subsequently expanded\n            by Amit Kumar Shaw.\n          \u003c/p>\n\n        \u003c/section>\n\n        \u003c!-- INTRODUCTION -->\n        \u003cdiv id=\"bridge-intro\">\u003c/div>\n\n        \u003c!-- DYNAMIC ARTICLE SECTIONS -->\n        \u003cdiv id=\"bridge-sections\">\u003c/div>\n\n        \u003c!-- ORIGINAL PUBLICATION CTA -->\n        \u003csection class=\"original-article-cta\" aria-labelledby=\"original-cta-title\">\n\n          \u003cp class=\"original-article-cta-label\">\n            Continue to the original publication\n          \u003c/p>\n\n          \u003ch2 id=\"original-cta-title\" class=\"original-article-cta-title\">\n            Read the original edition\n          \u003c/h2>\n\n          \u003cp class=\"original-article-cta-copy\">\n            Explore the original article as it first appeared in its\n            external publication.\n          \u003c/p>\n\n          \u003ca id=\"bridge-full-link\" href=\"#\" target=\"_blank\" rel=\"noopener noreferrer\">\n            Visit original publication\n            \u003ci class=\"fas fa-arrow-up-right-from-square\" aria-hidden=\"true\">\u003c/i>\n          \u003c/a>\n\n        \u003c/section>\n\n      ","toc-content":"\n\n              \u003cdiv class=\"toc-progress-track\" aria-hidden=\"true\">\n                \u003cdiv id=\"toc-progress\">\u003c/div>\n              \u003c/div>\n\n              \u003cdiv class=\"aside-scroll-controls\">\n                \u003cbutton id=\"toc-up\" type=\"button\" aria-label=\"Scroll contents up\">\n                  \u003ci class=\"fas fa-chevron-up\" aria-hidden=\"true\">\u003c/i>\n                \u003c/button>\n\n                \u003cbutton id=\"toc-down\" type=\"button\" aria-label=\"Scroll contents down\">\n                  \u003ci class=\"fas fa-chevron-down\" aria-hidden=\"true\">\u003c/i>\n                \u003c/button>\n              \u003c/div>\n\n              \u003cnav id=\"toc-list\" aria-label=\"Article sections\">\u003c/nav>\n\n            ","faq-content":"\n\n              \u003cdiv class=\"mb-5\">\n                \u003cinput type=\"search\" id=\"faq-search\" placeholder=\"Search questions...\" aria-label=\"Search frequently asked questions\">\n              \u003c/div>\n\n              \u003cdiv class=\"aside-scroll-controls\">\n                \u003cbutton id=\"faq-up\" type=\"button\" aria-label=\"Scroll questions up\">\n                  \u003ci class=\"fas fa-chevron-up\" aria-hidden=\"true\">\u003c/i>\n                \u003c/button>\n\n                \u003cbutton id=\"faq-down\" type=\"button\" aria-label=\"Scroll questions down\">\n                  \u003ci class=\"fas fa-chevron-down\" aria-hidden=\"true\">\u003c/i>\n                \u003c/button>\n              \u003c/div>\n\n              \u003cdiv id=\"faq-scroll\">\n                \u003cdiv id=\"faq-items\">\u003c/div>\n              \u003c/div>\n\n            ","related-list":""}</script>
+<script id="prerender-hydrate">(function(){var h=document.getElementById('prerender-shell');if(!h){return;}try{var m=JSON.parse(h.textContent);Object.keys(m).forEach(function(id){var e=document.getElementById(id);if(e){e.innerHTML=m[id];}});}catch(e){}})();</script>
+</body></html>

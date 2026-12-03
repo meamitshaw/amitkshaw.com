@@ -1,0 +1,211 @@
+/* =========================================================
+   METHOD
+   ========================================================= */
+
+.method-flow {
+    position: relative;
+}
+
+.method-step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.method-step-marker {
+    position: relative;
+    z-index: 2;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--surface-dark);
+
+    color: var(--accent);
+
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .04em;
+}
+
+.method-step-label {
+    margin-bottom: 7px;
+
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: var(--muted-light);
+}
+
+.method-step-title {
+    margin: 0;
+
+    font-family: var(--body);
+    font-size: 18px;
+    font-weight: 700;
+
+    letter-spacing: -.015em;
+
+    color: var(--ink);
+}
+
+.method-step-desc {
+    max-width: 650px;
+
+    margin-top: 9px;
+
+    font-family: var(--body);
+    font-size: 13px;
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+.method-connector {
+    width: 1px;
+    height: 32px;
+
+    margin-left: 16px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--line),
+            transparent
+        );
+}
+
+.method-step-highlight {
+    padding: 18px 18px 18px 0;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.method-step-final {
+    padding-top: 2px;
+}
+
+
+/* =========================================================
+   METHOD PRINCIPLES
+   ========================================================= */
+
+.method-principles {
+    position: sticky;
+    top: 120px;
+
+    padding: 26px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:
+        rgba(238, 242, 239, .55);
+}
+
+.method-principle-list {
+    border-top: 1px solid var(--line);
+}
+
+.method-principle {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+
+    gap: 12px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.method-principle-index {
+    padding-top: 2px;
+
+    font-family: var(--mono);
+    font-size: 8px;
+
+    color: var(--accent);
+}
+
+.method-principle strong {
+    display: block;
+
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--ink);
+}
+
+.method-principle p {
+    margin-top: 4px;
+
+    font-family: var(--body);
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 1023px) {
+
+    .method-principles {
+        position: relative;
+        top: auto;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .method-step {
+        grid-template-columns: 40px 1fr;
+        gap: 14px;
+    }
+
+    .method-step-marker {
+        width: 30px;
+        height: 30px;
+    }
+
+    .method-connector {
+        margin-left: 14px;
+        height: 26px;
+    }
+
+    .method-step-title {
+        font-size: 16px;
+    }
+
+    .method-step-desc {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .method-step-highlight {
+        padding: 16px 0;
+    }
+
+    .method-principles {
+        padding: 20px;
+    }
+
+}

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Billing &amp; Financial Transformation | Amit Kumar Shaw</title>
+  <meta name="description" content="A solution architecture case study on consolidating a fragmented, high-volume telecommunications billing and finance landscape into a unified SAP S/4HANA and SAP BRIM architecture, including single invoices of up to 7 million line items.">
+  <meta name="author" content="Amit Kumar Shaw">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#EEF2EF">
+  <link rel="canonical" href="https://www.amitkshaw.com/cases/telco-erp-transformation.html">
+
+	
+  <!-- Google / Bing / Yandex Site Verification -->	
+  <meta name="google-site-verification" content="RAnfqnGJUVRSYyk5dLMN1EYz30sf9PEhcmC2HPdIJug">
+  <meta name="msvalidate.01" content="963ef1c87bbfda62af735dc044b34f87" />
+  <meta name="yandex-verification" content="18f28b733a1a954b" />
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Amit Kumar Shaw">
+  <meta property="og:title" content="Enterprise Billing &amp; Financial Transformation | Amit Kumar Shaw">
+  <meta property="og:description" content="From a fragmented billing ecosystem to a consolidated SAP S/4HANA BRIM architecture, including single invoices of up to 7 million line items.">
+  <meta property="og:url" content="https://www.amitkshaw.com/cases/telco-erp-transformation.html">
+  <meta property="og:image" content="https://www.amitkshaw.com/assets/og-case-01.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise Billing &amp; Financial Transformation">
+  <meta name="twitter:description" content="From a fragmented billing ecosystem to a consolidated SAP S/4HANA BRIM architecture.">
+  <meta name="twitter:image" content="https://www.amitkshaw.com/assets/og-case-01.png">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Enterprise Billing & Financial Transformation","description":"A solution architecture case study on consolidating a fragmented, high-volume telecommunications billing and finance landscape into a unified SAP S/4HANA and SAP BRIM architecture, including single invoices of up to 7 million line items.","author":{"@type":"Person","name":"Amit Kumar Shaw","url":"https://www.amitkshaw.com/"},"mainEntityOfPage":"https://www.amitkshaw.com/cases/telco-erp-transformation.html","image":"https://www.amitkshaw.com/assets/og-case-01.png"}
+  </script>
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+	  {
+	    "@type": "ListItem",
+	    "position": 1,
+	    "name": "Home",
+	    "item": "https://www.amitkshaw.com/"
+	  },
+	  {
+	    "@type": "ListItem",
+	    "position": 2,
+	    "name": "Cases",
+	    "item": "https://www.amitkshaw.com/#cases"
+	  },
+	  {
+	    "@type": "ListItem",
+	    "position": 3,
+	    "name": "ERP Transformation"
+	  }
+    ]
+  }
+  </script>
+
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/01-global.css">
+  <link rel="stylesheet" href="../css/02-case-study-01.css">
+  <script src="../js/data/cases.js" defer></script>
+  <script src="../js/non-data/case-study.js" defer></script>
+</head>
+
+<body id="top" class="case-page" data-case-id="telco-erp-transformation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="case-scroll-progress" class="case-scroll-progress" aria-hidden="true"></div>
+
+  <header class="case-site-header">
+    <div class="case-shell case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Amit Kumar Shaw, home">AMIT KUMAR SHAW</a>
+      <div class="case-nav-context">
+        <a href="../index.html#cases" class="case-nav-section">Cases</a>
+        <span class="case-nav-separator" aria-hidden="true">/</span>
+		<span class="case-nav-type" aria-current="page">ERP Transformation</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="case-toc" aria-label="On this page">
+    <div class="case-shell case-toc-inner">
+      <a href="#challenge">01. Challenge</a>
+      <a href="#architecture">02. Architecture</a>
+      <a href="#design">03. Solution</a>
+      <a href="#integration">04. Integration</a>
+      <a href="#role">05. My role</a>
+      <a href="#outcomes">06. Outcomes</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="case-shell case-hero-grid">
+        <div class="case-hero-copy">
+          <p class="eyebrow animate-reveal"><span>CASE STUDY 01</span><span>ERP TRANSFORMATION · BILLING · FINANCE</span></p>
+          <p class="case-kicker animate-reveal delay-1">ENTERPRISE ARCHITECTURE · ANONYMIZED</p>
+          <h1 id="case-title" class="animate-reveal delay-1">Architecting a high-volume <em>billing and financial</em> ecosystem.</h1>
+          <p class="case-lede animate-reveal delay-2">Leading the end-to-end solution architecture for a large US telecommunications enterprise: consolidating a fragmented, multi-biller landscape into a unified SAP S/4HANA and SAP BRIM architecture, connected to banking, payment, collections and enterprise systems.</p>
+          <ul class="case-hero-tags animate-reveal delay-3" aria-label="Technologies">
+            <li>SAP S/4HANA</li><li>SAP BRIM</li><li>FI-CA</li><li>ENTERPRISE INTEGRATION</li>
+          </ul>
+        </div>
+
+        <aside class="case-hero-aside animate-reveal delay-3" aria-label="Engagement details">
+          <div class="aside-result">
+            <span class="meta-label">HEADLINE RESULT</span>
+            <p><strong aria-hidden="true">7M</strong><span>line items processed on a single invoice<span class="sr-only"> (7 million)</span></span></p>
+          </div>
+          <dl>
+            <div><dt class="meta-label">MY ROLE</dt><dd>Lead Solution Architect</dd></div>
+            <div><dt class="meta-label">INDUSTRY</dt><dd>Telecommunications</dd></div>
+            <div><dt class="meta-label">PLATFORM</dt><dd>SAP S/4HANA · BRIM · FSCM · CPI</dd></div>
+            <div><dt class="meta-label">SCOPE</dt><dd>Billing · Payments · Collections · Finance · Integration</dd></div>
+            <div><dt class="meta-label">ENGAGEMENT</dt><dd>ERP transformation, Phase 1 · 2023 onward</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MANDATE -->
+    <section class="case-statement" aria-labelledby="mandate-title">
+      <div class="case-shell">
+        <p class="eyebrow">THE ARCHITECTURAL MANDATE</p>
+        <h2 id="mandate-title" class="reveal">Make a complex revenue ecosystem behave like <em>one connected business.</em></h2>
+        <div class="case-statement-grid reveal">
+          <div class="case-mission">
+            <span class="meta-label">THE MISSION</span>
+            <p>Consolidate fragmented telecom billing systems into a unified SAP S/4HANA BRIM architecture capable of processing massive financial transaction volumes.</p>
+          </div>
+          <p>The challenge was not simply to implement billing software. It was to design how numerous billing engines, financial processes, banks, payment providers and satellite applications would exchange information reliably, while preserving transaction integrity, financial control and the ability to operate at enterprise scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CHALLENGE -->
+    <section class="case-section case-shell" id="challenge" aria-labelledby="challenge-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / THE CHALLENGE</p>
+        <h2 id="challenge-title">A fragmented landscape. <em>Many moving parts.</em></h2>
+        <p>Multiple upstream billers and operational platforms had to work together across billing, receivables, cash, collections and reporting. Each connection brought its own data, timing, control and exception-handling requirements.</p>
+      </div>
+      <div class="challenge-grid reveal">
+        <article class="challenge-card"><span class="challenge-number">01</span><h3>Multi-biller complexity</h3><p>Consolidate ten billing systems into one billing and receivables backbone, handling high-volume billable data, diverse source formats and consistent downstream financial processing.</p></article>
+        <article class="challenge-card"><span class="challenge-number">02</span><h3>Banking, payments and cash application</h3><p>Connect ten banking partners and PSPs, and coordinate bank files, automated payment runs, AutoPay, real-time payments, clearing, refunds, checks and reconciliation.</p></article>
+        <article class="challenge-card"><span class="challenge-number">03</span><h3>Extreme invoice volume</h3><p>Process very large invoices reliably, up to millions of line items on a single invoice, without compromising accuracy, financial control or traceability.</p></article>
+        <article class="challenge-card"><span class="challenge-number">04</span><h3>Wide enterprise integration estate</h3><p>Connect 20+ satellite systems and customer portals, alongside PSPs, marketing platforms, print vendors, collection agencies and historical-data services.</p></article>
+        <article class="challenge-card"><span class="challenge-number">05</span><h3>Complex financial and tax scenarios</h3><p>Address needs standard processes did not cover: tax-only adjustments, tax splits, tax-on-tax processing, intercompany settlement and affiliate transactions.</p></article>
+        <article class="challenge-card"><span class="challenge-number">06</span><h3>Operational continuity and migration</h3><p>Move Business Partner, Contract Account, open receivables and collection history while preserving traceability and continuity of collections.</p></article>
+      </div>
+      <p class="challenge-callout reveal"><strong>The architectural problem:</strong> deliver a coherent end-to-end operating model without treating every source system, bank or satellite application as an isolated integration project.</p>
+    </section>
+
+    <!-- 02 ARCHITECTURE -->
+    <section class="case-section case-diagrams" id="architecture" aria-labelledby="architecture-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / ARCHITECTURE EVOLUTION</p>
+          <h2 id="architecture-title">From disconnected systems to an <em>integrated financial backbone.</em></h2>
+          <p>The diagrams below are simplified, anonymized logical views of the architecture story. They communicate the integration challenge and the target-state pattern without exposing client identifiers, proprietary interface details or production topology.</p>
+        </div>
+
+        <article class="ad-panel reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label">AS-IS LANDSCAPE</span>
+            <h3>Fragmented billing and financial ecosystem</h3>
+            <p>Many legacy billers, each with its own billing and receivables path, feeding multi-hop mapping, separate accounting engines and distributed reporting stores through many point-to-point interfaces.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="As-Is architecture diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 658" role="img" aria-labelledby="asis-title asis-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="asis-title">As-Is: fragmented telecommunications billing and ERP landscape</title>
+<desc id="asis-desc">Four layers. Many legacy billers, each with its own billing and receivables path, feed a payment file hub, a separate legacy receivables and collections platform, and a chain of mapping, data processing, revenue accounting staging and SAP RAR. These feed SAP ECC on HANA and satellite systems, and data flows on to separate reporting stores: an enterprise data warehouse, planning tools and a tax mart.</desc>
+<defs><marker id="asis-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ad-arrow ad-arrow-warm" d="M1 1 L7.5 4 L1 7 Z"/></marker></defs>
+<rect class="ad-zone" x="10" y="10" width="1080" height="160" rx="8"/>
+<rect class="ad-zone" x="10" y="186" width="1080" height="150" rx="8"/>
+<rect class="ad-zone" x="10" y="352" width="1080" height="132" rx="8"/>
+<rect class="ad-zone" x="10" y="500" width="1080" height="148" rx="8"/>
+<g class="ad-badge ad-badge-pain"><circle cx="1068" cy="29" r="11"/><text x="1068" y="33" text-anchor="middle">1</text></g>
+<g class="ad-badge ad-badge-pain"><circle cx="1068" cy="205" r="11"/><text x="1068" y="209" text-anchor="middle">2</text></g>
+<g class="ad-badge ad-badge-pain"><circle cx="1068" cy="371" r="11"/><text x="1068" y="375" text-anchor="middle">3</text></g>
+<g class="ad-badge ad-badge-pain"><circle cx="1068" cy="519" r="11"/><text x="1068" y="523" text-anchor="middle">4</text></g>
+<path class="ad-line ad-line-dash" d="M262 160 C262 190 262 188 262 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M330 160 C330 190 318 188 318 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M398 160 C398 190 346 188 346 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M520 160 C520 190 470 188 470 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M600 160 C600 190 494 188 494 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M690 160 C690 190 518 188 518 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M780 160 C780 190 530 188 530 218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M104 160 V218" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M876 103 H862" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-strong" d="M564 270 H586" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-strong" d="M726 270 H748" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-strong" d="M878 270 H900" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M304 322 V384" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M656 322 V344 H470 V384" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M988 322 V344 H540 V384" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M584 427 H606" marker-end="url(#asis-arrow)" marker-start="url(#asis-arrow)"/>
+<path class="ad-line" d="M200 470 V532" marker-end="url(#asis-arrow)"/>
+<path class="ad-line" d="M470 470 V492 H596 V532" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M424 584 H446" marker-end="url(#asis-arrow)"/>
+<path class="ad-line ad-line-dash" d="M746 584 H768" marker-end="url(#asis-arrow)"/>
+<g class="ad-node ad-n-plain"><rect x="24" y="46" width="160" height="114" rx="6"/>
+<text class="ad-h" x="104.0" y="89.2" text-anchor="middle">BANKS &amp; TREASURY</text>
+<text class="ad-t" x="104.0" y="107.2" text-anchor="middle">Bank files</text>
+<text class="ad-t" x="104.0" y="122.8" text-anchor="middle">Payment feeds</text>
+</g>
+<rect class="ad-group" x="206" y="44" width="656" height="116" rx="6"/>
+<g class="ad-chip ad-chip-major"><rect x="216" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="265.0" y="73.0" text-anchor="middle">Kenan</text></g>
+<g class="ad-chip ad-chip-major"><rect x="322" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="371.0" y="73.0" text-anchor="middle">CABS</text></g>
+<g class="ad-chip ad-chip-major"><rect x="428" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="477.0" y="73.0" text-anchor="middle">Ensemble</text></g>
+<g class="ad-chip "><rect x="534" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="583.0" y="73.0" text-anchor="middle">NIBS</text></g>
+<g class="ad-chip "><rect x="640" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="689.0" y="73.0" text-anchor="middle">LATIS</text></g>
+<g class="ad-chip "><rect x="746" y="52" width="98" height="34" rx="4"/><text class="ad-c" x="795.0" y="73.0" text-anchor="middle">MBS / Dassian</text></g>
+<g class="ad-chip "><rect x="216" y="92" width="98" height="34" rx="4"/><text class="ad-c" x="265.0" y="113.0" text-anchor="middle">PPP / Zuora</text></g>
+<g class="ad-chip ad-chip-muted"><rect x="322" y="92" width="98" height="34" rx="4"/><text class="ad-c-muted" x="371.0" y="113.0" text-anchor="middle">Legacy biller</text></g>
+<g class="ad-chip ad-chip-muted"><rect x="428" y="92" width="98" height="34" rx="4"/><text class="ad-c-muted" x="477.0" y="113.0" text-anchor="middle">Legacy biller</text></g>
+<g class="ad-chip ad-chip-muted"><rect x="534" y="92" width="98" height="34" rx="4"/><text class="ad-c-muted" x="583.0" y="113.0" text-anchor="middle">Legacy biller</text></g>
+<g class="ad-chip ad-chip-muted"><rect x="640" y="92" width="98" height="34" rx="4"/><text class="ad-c-muted" x="689.0" y="113.0" text-anchor="middle">Legacy biller</text></g>
+<g class="ad-chip ad-chip-more"><rect x="746" y="92" width="98" height="34" rx="4"/><text class="ad-c-muted" x="795.0" y="113.0" text-anchor="middle">+ more</text></g>
+<text class="ad-s" x="534" y="148" text-anchor="middle">Each biller runs its own billing and receivables path</text>
+<g class="ad-node ad-n-plain"><rect x="876" y="46" width="200" height="114" rx="6"/>
+<text class="ad-h" x="976.0" y="89.2" text-anchor="middle">ORDER ENTRY</text>
+<text class="ad-t" x="976.0" y="107.2" text-anchor="middle">&amp; customer platforms</text>
+<text class="ad-t" x="976.0" y="122.8" text-anchor="middle">Order and account data</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="24" y="218" width="160" height="104" rx="6"/>
+<text class="ad-h" x="104.0" y="256.2" text-anchor="middle">PAYMENT FILE HUB</text>
+<text class="ad-t" x="104.0" y="274.2" text-anchor="middle">Bank files and</text>
+<text class="ad-t" x="104.0" y="289.8" text-anchor="middle">per-biller payments</text>
+</g>
+<g class="ad-node ad-n-pain"><rect x="206" y="218" width="196" height="104" rx="6"/>
+<text class="ad-h" x="304.0" y="248.5" text-anchor="middle">LEGACY AR &amp; COLLECTIONS</text>
+<text class="ad-t" x="304.0" y="266.5" text-anchor="middle">Separate receivables</text>
+<text class="ad-t" x="304.0" y="282.0" text-anchor="middle">and collections</text>
+<text class="ad-t" x="304.0" y="297.5" text-anchor="middle">platform</text>
+</g>
+<g class="ad-node ad-n-pain"><rect x="424" y="218" width="140" height="104" rx="6"/>
+<text class="ad-h" x="494.0" y="256.2" text-anchor="middle">MAPPING LAYER</text>
+<text class="ad-t" x="494.0" y="274.2" text-anchor="middle">Mapping and</text>
+<text class="ad-t" x="494.0" y="289.8" text-anchor="middle">summarization</text>
+</g>
+<g class="ad-node ad-n-pain"><rect x="586" y="218" width="140" height="104" rx="6"/>
+<text class="ad-h" x="656.0" y="256.2" text-anchor="middle">DATA PROCESSING</text>
+<text class="ad-t" x="656.0" y="274.2" text-anchor="middle">Staging and</text>
+<text class="ad-t" x="656.0" y="289.8" text-anchor="middle">transformation</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="748" y="218" width="130" height="104" rx="6"/>
+<text class="ad-h" x="813.0" y="256.2" text-anchor="middle">RAR STAGING</text>
+<text class="ad-t" x="813.0" y="274.2" text-anchor="middle">Staging for</text>
+<text class="ad-t" x="813.0" y="289.8" text-anchor="middle">revenue accounting</text>
+</g>
+<g class="ad-node ad-n-warn"><rect x="900" y="218" width="176" height="104" rx="6"/>
+<text class="ad-h" x="988.0" y="256.2" text-anchor="middle">SAP RAR</text>
+<text class="ad-t" x="988.0" y="274.2" text-anchor="middle">Revenue accounting</text>
+<text class="ad-t" x="988.0" y="289.8" text-anchor="middle">and recognition</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="24" y="384" width="560" height="86" rx="6"/>
+<text class="ad-h" x="304.0" y="413.2" text-anchor="middle">SAP ECC ON HANA</text>
+<text class="ad-t" x="304.0" y="431.2" text-anchor="middle">FI/GL · COPA · MM · EWM</text>
+<text class="ad-t" x="304.0" y="446.8" text-anchor="middle">PS · FA · HR</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="606" y="384" width="470" height="86" rx="6"/>
+<text class="ad-h" x="841.0" y="413.2" text-anchor="middle">SATELLITE &amp; ERP-ADJACENT SYSTEMS</text>
+<text class="ad-t" x="841.0" y="431.2" text-anchor="middle">Leases · spares · returns · commissions</text>
+<text class="ad-t" x="841.0" y="446.8" text-anchor="middle">Expense · contractor management · HR (SaaS)</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="24" y="532" width="400" height="104" rx="6"/>
+<text class="ad-h" x="224.0" y="570.2" text-anchor="middle">ENTERPRISE DATA WAREHOUSE</text>
+<text class="ad-t" x="224.0" y="588.2" text-anchor="middle">Billing and finance data marts</text>
+<text class="ad-t" x="224.0" y="603.8" text-anchor="middle">Multiple governed dimensions</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="446" y="532" width="300" height="104" rx="6"/>
+<text class="ad-h" x="596.0" y="570.2" text-anchor="middle">PLANNING &amp; FP&amp;A</text>
+<text class="ad-t" x="596.0" y="588.2" text-anchor="middle">Anaplan</text>
+<text class="ad-t" x="596.0" y="603.8" text-anchor="middle">Essbase cubes</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="768" y="532" width="308" height="104" rx="6"/>
+<text class="ad-h" x="922.0" y="570.2" text-anchor="middle">TAX REPORTING</text>
+<text class="ad-t" x="922.0" y="588.2" text-anchor="middle">Standalone tax mart</text>
+<text class="ad-t" x="922.0" y="603.8" text-anchor="middle">Separate extracts</text>
+</g>
+<text class="ad-zt" x="26" y="27">BILLING SOURCES  ·  MANY LEGACY BILLERS, EACH WITH ITS OWN BILLING &amp; AR PATH</text>
+<text class="ad-zt" x="26" y="203">DISTRIBUTED PROCESSING  ·  MULTI-HOP MAPPING, SUMMARIZATION &amp; RECEIVABLES</text>
+<text class="ad-zt" x="26" y="369">ERP &amp; FINANCE  ·  SAP ECC ON HANA PLUS SEPARATE ACCOUNTING ENGINES</text>
+<text class="ad-zt" x="26" y="517">REPORTING &amp; DATA STORES  ·  SEPARATE REPOSITORIES, MANUAL RECONCILIATION</text>
+</svg>
+          </div>
+          <ol class="ad-points">
+            <li><b>Billing.</b> Many legacy billers, each running its own billing and receivables path</li>
+            <li><b>Processing.</b> Multi-hop mapping and summarization before data reaches the ERP</li>
+            <li><b>Finance.</b> Receivables, revenue accounting and the general ledger split across separate platforms</li>
+            <li><b>Reporting.</b> Separate warehouses and data marts, with file-based bank and partner exchanges</li>
+          </ol>
+        </article>
+
+        <div class="ad-shift reveal" role="group" aria-label="What changed from As-Is to Target State">
+          <p class="ad-shift-title"><span>THE SHIFT</span>Consolidating into one billing and financial backbone</p>
+          <div class="ad-shift-grid">
+            <div><span class="ad-n">1</span><em>BILLING</em><s>Many billers, separate billing and AR paths</s><strong>10 billers on one BRIM billing backbone</strong></div>
+            <div><span class="ad-n">2</span><em>INTEGRATION</em><s>Multi-hop mapping and file hand-offs</s><strong>Convergent Mediation and SAP CPI</strong></div>
+            <div><span class="ad-n">3</span><em>FINANCIAL CORE</em><s>Separate AR, RAR and ECC GL in parallel</s><strong>Convergent Invoicing, FI-CA and FI-GL</strong></div>
+            <div><span class="ad-n">4</span><em>BANKS &amp; REPORTING</em><s>Separate data marts, file-based banks</s><strong>Host-to-host banks, governed CDW and analytics</strong></div>
+          </div>
+        </div>
+
+        <article class="ad-panel ad-panel-after reveal">
+          <div class="ad-panel-head">
+            <span class="ad-label ad-label-after">TARGET STATE</span>
+            <h3>Unified SAP S/4HANA BRIM architecture</h3>
+            <p>Order platforms, ten billers and master data enter through one mediation layer, flow through Convergent Invoicing, FI-CA and FI-GL, and connect to banks, partners, analytics and enterprise applications on standard interfaces. A single invoice can carry up to 7 million line items.</p>
+          </div>
+          <p class="ad-swipe" aria-hidden="true">Swipe sideways to see the full diagram →</p>
+          <div class="ad-scroll" tabindex="0" role="group" aria-label="Target state architecture diagram, scrollable">
+<svg class="ad-svg" viewBox="0 0 1100 660" role="img" aria-labelledby="tobe-title tobe-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="tobe-title">Target state: unified SAP S/4HANA BRIM architecture</title>
+<desc id="tobe-desc">Four layers. Order entry systems, ten billers and master data enter through SAP CPI and SAP Convergent Mediation, which provides Kafka-based and file-based ingestion with validation, enrichment, error handling and auditing. Data flows through the SAP S/4HANA BRIM core: billable items, billing documents and invoice documents in Convergent Invoicing, where a single invoice can carry up to 7 million line items, then FI-CA receivables and FI-GL. The core connects to enterprise applications, collection agencies and print partners, banks and payment providers, and reporting and analytics.</desc>
+<defs><marker id="tobe-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ad-arrow ad-arrow-green" d="M1 1 L7.5 4 L1 7 Z"/></marker></defs>
+<rect class="ad-zone" x="10" y="10" width="1080" height="130" rx="8"/>
+<rect class="ad-zone" x="10" y="156" width="1080" height="130" rx="8"/>
+<rect class="ad-zone ad-zone-core" x="10" y="302" width="1080" height="200" rx="8"/>
+<rect class="ad-zone" x="10" y="518" width="1080" height="130" rx="8"/>
+<g class="ad-badge ad-badge-gain"><circle cx="1068" cy="29" r="11"/><text x="1068" y="33" text-anchor="middle">1</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="1068" cy="175" r="11"/><text x="1068" y="179" text-anchor="middle">2</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="1068" cy="321" r="11"/><text x="1068" y="325" text-anchor="middle">3</text></g>
+<g class="ad-badge ad-badge-gain"><circle cx="1068" cy="537" r="11"/><text x="1068" y="541" text-anchor="middle">4</text></g>
+<path class="ad-line ad-line-strong" d="M174 126 V146 H330 V186" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M576 126 V186" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M932 126 V146 H800 V186" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M274 226 H296" marker-end="url(#tobe-arrow)" marker-start="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M360 266 V292 H99 V342" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-dash" d="M977 266 V288 H740 V338" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M174 403 H212" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M352 403 H390" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M530 403 H568" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M818 403 H840" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M460 468 V552" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M693 468 V552" marker-end="url(#tobe-arrow)" marker-start="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-strong" d="M958 468 V552" marker-end="url(#tobe-arrow)"/>
+<path class="ad-line ad-line-dash" d="M150 502 V552" marker-end="url(#tobe-arrow)" marker-start="url(#tobe-arrow)"/>
+<g class="ad-node ad-n-plain"><rect x="24" y="44" width="300" height="82" rx="6"/>
+<text class="ad-h" x="174.0" y="71.2" text-anchor="middle">ORDER ENTRY SYSTEMS</text>
+<text class="ad-t" x="174.0" y="89.2" text-anchor="middle">CRM, CPQ and order platforms</text>
+<text class="ad-t" x="174.0" y="104.8" text-anchor="middle">Salesforce · ServiceNow · others</text>
+</g>
+<g class="ad-node ad-n-legacy"><rect x="346" y="44" width="460" height="82" rx="6"/>
+<text class="ad-h" x="576.0" y="71.2" text-anchor="middle">BILLERS  ·  10 SOURCES</text>
+<text class="ad-t" x="576.0" y="89.2" text-anchor="middle">Kenan · CABS · Ensemble · Zuora</text>
+<text class="ad-t" x="576.0" y="104.8" text-anchor="middle">NIBS · LATIS · MBS / Dassian · others</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="828" y="44" width="248" height="82" rx="6"/>
+<text class="ad-h" x="952.0" y="71.2" text-anchor="middle">MASTER DATA</text>
+<text class="ad-t" x="952.0" y="89.2" text-anchor="middle">Master data management</text>
+<text class="ad-t" x="952.0" y="104.8" text-anchor="middle">Product master · new customers</text>
+</g>
+<g class="ad-node ad-n-int"><rect x="24" y="186" width="250" height="80" rx="6"/>
+<text class="ad-h" x="149.0" y="212.2" text-anchor="middle">SAP CPI</text>
+<text class="ad-t" x="149.0" y="230.2" text-anchor="middle">Enterprise integration</text>
+<text class="ad-t" x="149.0" y="245.8" text-anchor="middle">Host-to-host bank links</text>
+</g>
+<g class="ad-node ad-n-int"><rect x="296" y="186" width="560" height="80" rx="6"/>
+<text class="ad-h" x="576.0" y="212.2" text-anchor="middle">SAP CONVERGENT MEDIATION</text>
+<text class="ad-t" x="576.0" y="230.2" text-anchor="middle">Kafka-based and file-based ingestion</text>
+<text class="ad-t" x="576.0" y="245.8" text-anchor="middle">Validation · Enrichment · Error handling · Auditing</text>
+</g>
+<g class="ad-node ad-n-int"><rect x="878" y="186" width="198" height="80" rx="6"/>
+<text class="ad-h" x="977.0" y="212.2" text-anchor="middle">DATA MIGRATION</text>
+<text class="ad-t" x="977.0" y="230.2" text-anchor="middle">Legacy master data</text>
+<text class="ad-t" x="977.0" y="245.8" text-anchor="middle">BP, accounts, open AR</text>
+</g>
+<rect class="ad-group ad-group-green" x="16" y="330" width="522" height="156" rx="6"/>
+<text class="ad-zt ad-zt-green" x="277" y="479" text-anchor="middle">SAP CONVERGENT INVOICING (BRIM)</text>
+<g class="ad-node ad-n-core"><rect x="24" y="338" width="150" height="130" rx="6"/>
+<text class="ad-h" x="99.0" y="381.5" text-anchor="middle">BILLABLE ITEMS</text>
+<text class="ad-t" x="99.0" y="399.5" text-anchor="middle">Biller invoicing</text>
+<text class="ad-t" x="99.0" y="415.0" text-anchor="middle">data, high-volume</text>
+<text class="ad-t" x="99.0" y="430.5" text-anchor="middle">ingestion</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="212" y="338" width="140" height="130" rx="6"/>
+<text class="ad-h" x="282.0" y="389.2" text-anchor="middle">BILLING DOC</text>
+<text class="ad-t" x="282.0" y="407.2" text-anchor="middle">Consolidated</text>
+<text class="ad-t" x="282.0" y="422.8" text-anchor="middle">billing documents</text>
+</g>
+<g class="ad-node ad-n-hi"><rect x="390" y="338" width="140" height="130" rx="6"/>
+<text class="ad-h" x="460.0" y="389.2" text-anchor="middle">INVOICE DOC</text>
+<text class="ad-t" x="460.0" y="407.2" text-anchor="middle">Single invoice:</text>
+<text class="ad-t-em" x="460.0" y="422.8" text-anchor="middle">up to 7M line items</text>
+</g>
+<text class="ad-s ad-s-mono" x="193" y="396" text-anchor="middle">N:1</text>
+<text class="ad-s ad-s-mono" x="371" y="396" text-anchor="middle">1:1</text>
+<g class="ad-node ad-n-core"><rect x="568" y="338" width="250" height="130" rx="6"/>
+<text class="ad-h" x="693.0" y="366.0" text-anchor="middle">FI-CA</text>
+<text class="ad-t" x="693.0" y="384.0" text-anchor="middle">Payments · clearing</text>
+<text class="ad-t" x="693.0" y="399.5" text-anchor="middle">Dunning · collections</text>
+<text class="ad-t" x="693.0" y="415.0" text-anchor="middle">Write-offs · adjustments</text>
+<text class="ad-t" x="693.0" y="430.5" text-anchor="middle">Disputes · credit memos</text>
+<text class="ad-t" x="693.0" y="446.0" text-anchor="middle">Credit management</text>
+</g>
+<g class="ad-node ad-n-core"><rect x="840" y="338" width="236" height="130" rx="6"/>
+<text class="ad-h" x="958.0" y="373.8" text-anchor="middle">FI-GL</text>
+<text class="ad-t" x="958.0" y="391.8" text-anchor="middle">Postings and summarization</text>
+<text class="ad-t" x="958.0" y="407.2" text-anchor="middle">GL and margin analysis</text>
+<text class="ad-t" x="958.0" y="422.8" text-anchor="middle">Fixed assets · tax</text>
+<text class="ad-t" x="958.0" y="438.2" text-anchor="middle">Project accounting · RAR</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="24" y="552" width="252" height="84" rx="6"/>
+<text class="ad-h" x="150.0" y="580.2" text-anchor="middle">ENTERPRISE APPLICATIONS</text>
+<text class="ad-t" x="150.0" y="598.2" text-anchor="middle">Concur · Ariba · Fieldglass</text>
+<text class="ad-t" x="150.0" y="613.8" text-anchor="middle">SuccessFactors · Blackline</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="290" y="552" width="252" height="84" rx="6"/>
+<text class="ad-h" x="416.0" y="580.2" text-anchor="middle">COLLECTIONS &amp; FULFILLMENT</text>
+<text class="ad-t" x="416.0" y="598.2" text-anchor="middle">External collection agencies</text>
+<text class="ad-t" x="416.0" y="613.8" text-anchor="middle">Print and mail partners</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="556" y="552" width="252" height="84" rx="6"/>
+<text class="ad-h" x="682.0" y="580.2" text-anchor="middle">BANKS &amp; PAYMENTS</text>
+<text class="ad-t" x="682.0" y="598.2" text-anchor="middle">10 banks via host-to-host</text>
+<text class="ad-t" x="682.0" y="613.8" text-anchor="middle">Statements · payment runs · PSPs</text>
+</g>
+<g class="ad-node ad-n-plain"><rect x="822" y="552" width="252" height="84" rx="6"/>
+<text class="ad-h" x="948.0" y="580.2" text-anchor="middle">REPORTING &amp; ANALYTICS</text>
+<text class="ad-t" x="948.0" y="598.2" text-anchor="middle">CDW historical data on demand</text>
+<text class="ad-t" x="948.0" y="613.8" text-anchor="middle">SAP Analytics · group reporting</text>
+</g>
+<text class="ad-zt" x="26" y="27">SOURCES  ·  ORDER ENTRY, 10 BILLERS &amp; MASTER DATA</text>
+<text class="ad-zt" x="26" y="173">INTEGRATION  ·  ONE INGESTION PATTERN FOR EVERY SOURCE</text>
+<text class="ad-zt ad-zt-core" x="26" y="319">SAP S/4HANA ON HANA  ·  SAP BRIM FINANCIAL CORE</text>
+<text class="ad-zt" x="26" y="535">BANKS, PARTNERS, REPORTING &amp; ENTERPRISE APPLICATIONS</text>
+</svg>
+          </div>
+          <ol class="ad-points ad-points-gain">
+            <li><b>Billing.</b> Ten billers and order platforms onboarded through one standard ingestion pattern</li>
+            <li><b>Integration.</b> Convergent Mediation validates, enriches, audits and handles errors; CPI connects banks and partners</li>
+            <li><b>Finance.</b> Billable items to invoice documents to FI-CA to FI-GL in one S/4HANA financial core</li>
+            <li><b>Banks &amp; reporting.</b> Bank, collections, analytics and enterprise applications on standard interfaces</li>
+          </ol>
+        </article>
+
+        <p class="diagram-disclaimer">Architecture note: These are conceptual, anonymized views derived from the engagement architecture material. They intentionally simplify individual interfaces and do not represent a complete physical deployment diagram.</p>
+      </div>
+    </section>
+
+    <!-- 03 SOLUTION -->
+    <section class="case-section case-shell" id="design" aria-labelledby="design-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SOLUTION ARCHITECTURE</p>
+        <h2 id="design-title">Designing for the <em>whole transaction lifecycle.</em></h2>
+        <p>The architecture had to work across the full path from source billing data to invoice, receivable, cash, collection and financial reporting, including non-standard scenarios that could not be solved by configuration alone.</p>
+      </div>
+      <div class="solution-list reveal">
+        <article><span>01</span><div><h3>Billing ingestion and high-volume invoicing</h3><p>Designed the integration of ten billing systems into SAP S/4HANA using SAP Convergent Mediation and Convergent Invoicing. Addressed high-volume billable-item processing, interface performance, multithreading and consistent downstream posting, with an architecture designed for more than one billion records per month.</p>
+          <div class="solution-hl"><strong>7M</strong><span>Optimized Convergent Invoicing with standard and custom solutions, including multithreading, so a single invoice with up to 7 million line items is processed through a single interface.</span></div></div></article>
+        <article><span>02</span><div><h3>Payments, banks and cash application</h3><p>Led integrations with ten banking partners, covering bank-file processing, automated payment runs, AutoPay and real-time payments. Coordinated PSP integrations including SpeedPay and PayPal, implemented clearing rules tailored to evolving business needs, and automated refunds and check processing with print vendors.</p></div></article>
+        <article><span>03</span><div><h3>Tax and billing adjustments</h3><p>Designed custom Tax-only Adjustment, Tax Split and Tax-on-Tax processing for business and compliance requirements that standard SAP capabilities did not meet. Extended adjustment processing for credit, tax-only and intercompany scenarios.</p></div></article>
+        <article><span>04</span><div><h3>Intercompany and affiliate settlement</h3><p>Designed an end-to-end framework for intercompany settlement and affiliate transactions, enabling financial reconciliation across internal entities and supporting the associated billing and accounting flows.</p></div></article>
+        <article><span>05</span><div><h3>Collections, credit and disconnection</h3><p>Designed B2B and B2C collection strategies, external collection agency management and regulatory and business classifications (regulated and non-regulated, essential and non-essential services). Integrated FSCM credit checks and dispute management with Convergent Invoicing and FI-CA, and designed manual voluntary and non-voluntary disconnection flows.</p></div></article>
+        <article><span>06</span><div><h3>Migration and historical-data access</h3><p>Oversaw migration of Business Partner and Contract Account master data, open accounts receivable and collection history. Integrated the data warehouse (CDW) to provide on-demand access to historical information for operational decisions, reporting and analytics.</p></div></article>
+      </div>
+    </section>
+
+    <!-- 04 INTEGRATION -->
+    <section class="case-section case-section-tight case-shell" id="integration" aria-labelledby="integration-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / HETEROGENEOUS INTEGRATION</p>
+        <h2 id="integration-title">One architecture across a <em>diverse enterprise estate.</em></h2>
+        <p>The work extended well beyond the SAP core. I designed and coordinated integration across upstream billers, financial institutions, payment providers and operational platforms, aligning business payloads, processing rules, exception handling and ownership.</p>
+      </div>
+      <div class="integration-matrix reveal">
+        <div><strong>10</strong><span>Billing systems</span><small>Upstream billers integrated with the SAP BRIM billing and receivables backbone.</small></div>
+        <div><strong>10</strong><span>Banking partners</span><small>Bank-file processing, payment execution, statements and reconciliation.</small></div>
+        <div><strong>20+</strong><span>Satellite systems &amp; portals</span><small>Enterprise applications and customer-facing systems across the wider ecosystem.</small></div>
+        <div><strong>Many</strong><span>External service providers</span><small>PSPs, marketing platforms, print vendors, collection agencies and historical-data services.</small></div>
+      </div>
+      <div class="provider-groups reveal">
+        <div><span class="meta-label">PAYMENT SERVICE PROVIDERS</span><p>SpeedPay · PayPal</p></div>
+        <div><span class="meta-label">MARKETING PLATFORMS</span><p>DCO · ENTSF</p></div>
+        <div><span class="meta-label">PRINT &amp; FULFILLMENT</span><p>Ricoh · CSG</p></div>
+        <div><span class="meta-label">HISTORICAL DATA</span><p>CDW integration</p></div>
+      </div>
+    </section>
+
+    <!-- 05 ROLE -->
+    <section class="case-section case-dark" id="role" aria-labelledby="role-title">
+      <div class="case-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / MY ROLE &amp; CONTRIBUTION</p>
+          <h2 id="role-title">Lead Solution Architect, <em>from business complexity to system design.</em></h2>
+          <p>I worked across business stakeholders, client IT leadership, SAP functional consultants and technical teams to translate complex operating requirements into a coherent end-to-end architecture and guide its delivery.</p>
+        </div>
+        <div class="role-grid reveal">
+          <article><span>01</span><h3>Architecture ownership</h3><p>Led end-to-end SAP BRIM and Quote-to-Cash solution architecture across Convergent Mediation, CPI, Convergent Invoicing and FI-CA, with connected FSCM credit, payments and collections. Authored high-level and detailed solution documentation (PDD, KDD, KSD) aligned with SAP best practice.</p></article>
+          <article><span>02</span><h3>Heterogeneous integration design</h3><p>Designed integration patterns across 10 billing systems, 10 banks, 20+ satellite systems and customer portals, plus PSPs, marketing platforms and print partners.</p></article>
+          <article><span>03</span><h3>Complex solution design</h3><p>Designed custom functional and technical solutions where standard SAP fell short: tax adjustments, tax calculations, intercompany settlement, affiliate transactions and disconnection scenarios.</p></article>
+          <article><span>04</span><h3>Delivery and transition</h3><p>Guided implementation, data migration, integration validation, production stabilization and application management (AMS) support, with a focus on operational resilience and business continuity.</p></article>
+        </div>
+        <blockquote class="role-quote reveal">“My responsibility was to make the interfaces, financial rules and operational processes work together as one end-to-end system, not merely to connect applications.”</blockquote>
+      </div>
+    </section>
+
+    <!-- 06 OUTCOMES -->
+    <section class="case-section case-shell" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / BUSINESS &amp; ARCHITECTURE OUTCOMES</p>
+        <h2 id="outcomes-title">Scale in the platform. <em>Impact in the operation.</em></h2>
+        <p>The outcomes reflect both the scale the architecture was built to support and the operational improvements observed after go-live.</p>
+      </div>
+
+      <div class="outcome-flagship reveal">
+        <div class="flagship-figure">
+          <span class="flagship-tag">Headline outcome · achieved in target state</span>
+          <strong aria-hidden="true">7M</strong>
+          <span class="flagship-unit">line items on a single invoice<span class="sr-only"> (7 million)</span></span>
+        </div>
+        <div class="flagship-copy">
+          <h3>High-volume, single-invoice processing at scale.</h3>
+          <p>In the target state, a single invoice can carry up to seven million line items. I optimized SAP Convergent Invoicing for this scale with standard and custom solutions, including multithreading techniques, so that very large invoices are handled efficiently through a single interface while preserving accuracy and traceability.</p>
+          <ul class="flagship-chips" aria-label="Techniques"><li>Convergent Invoicing</li><li>Multithreading</li><li>Single interface</li></ul>
+        </div>
+      </div>
+
+      <div class="outcome-grid reveal">
+        <article class="outcome-card"><strong>1B+</strong><span>Records per month</span><p>Designed processing capacity for high-volume billing and financial transactions.</p><small>DESIGNED CAPACITY</small></article>
+        <article class="outcome-card"><strong>Up to 70%</strong><span>Manual effort reduction</span><p>Reduction in manual effort through automation across processing activities.</p><small>REPORTED OPERATIONAL IMPACT</small></article>
+        <article class="outcome-card"><strong>T+2–3</strong><span>Month-end close</span><p>Business now closes within two to three days in most months, compared with the previous T+5 to T+7 cycle.</p><small>OBSERVED POST-GO-LIVE · MOST MONTHS</small></article>
+      </div>
+
+      <div class="outcome-context reveal">
+        <p><strong>What changed:</strong> the architecture connected billing, receivables, payments, banking and financial processing into a more coordinated operating model. This supported faster close activities, reduced manual intervention and a platform built for sustained transaction scale.</p>
+        <p>After go-live I supported production stabilization and AMS activities and helped plan future enhancements. The stability of the solution strengthened client confidence and contributed to winning AMS engagements.</p>
+        <p class="outcome-qualifier">The T+2–3 close is achieved in most months following go-live; one or two months during the initial period took longer. The 1B+ figure represents designed capacity, not a claim of actual monthly throughput.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="case-section case-section-tight case-shell" id="perspective" aria-labelledby="perspective-title">
+      <div class="closing-panel reveal">
+        <p class="eyebrow">A FINAL PERSPECTIVE</p>
+        <h2 id="perspective-title">Enterprise architecture is proven when the business can <em>move with less friction.</em></h2>
+        <p>This engagement brought together billing, payments, banking, collections, tax, migration and analytics across a heterogeneous enterprise landscape. My contribution was to shape the architecture that made those capabilities work together, with the scale, controls and operational clarity a large telecommunications business requires.</p>
+        <div class="closing-actions">
+          <a href="../index.html#contact" class="case-cta">Discuss a similar challenge <span aria-hidden="true">→</span></a>
+          <a href="../index.html#cases" class="case-back-link">Back to cases <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+<!-- NEXT CASE STUDY -->
+	<section
+	  class="next-case-section"
+	  id="next-case-study"
+	  aria-labelledby="next-case-title"
+	  hidden
+	>
+	  <div class="case-shell">
+
+		<div class="next-case-inner">
+
+		  <div class="next-case-content">
+
+			<p class="eyebrow">Continue exploring</p>
+
+			<span class="next-case-number"
+				  id="next-case-number"></span>
+
+			<h2 id="next-case-title"></h2>
+
+			<p class="next-case-taxonomy"
+			   id="next-case-taxonomy"></p>
+
+			<p class="next-case-summary"
+			   id="next-case-summary"></p>
+
+			<div class="next-case-platform"
+				 id="next-case-platform"></div>
+
+			<a
+			  class="next-case-link"
+			  id="next-case-link"
+			  href="#"
+			>
+			  Explore next case study
+			  <span aria-hidden="true">→</span>
+			</a>
+
+		  </div>
+
+		  <div class="next-case-aside">
+
+			<span class="meta-label">Project</span>
+			<p id="next-case-project"></p>
+
+			<span class="meta-label">Role</span>
+			<p id="next-case-role"></p>
+
+			<span class="meta-label">Platform</span>
+			<p id="next-case-release"></p>
+
+		  </div>
+
+		</div>
+
+	  </div>
+	</section>
+	
+  </main>
+
+  <footer class="case-footer">
+  <div class="case-footer-inner">
+
+    <!-- Copyright -->
+    <div class="case-footer-copy">
+      © <span id="case-year">2026</span> Amit Kumar Shaw
+      <span class="case-footer-note">
+        Selected architectural work · Anonymized case study
+      </span>
+    </div>
+
+    <!-- Footer Navigation -->
+    <nav class="case-footer-links" aria-label="Footer navigation">
+
+      <a href="../thinking.html">Thinking</a>
+      <a href="../index.html#cases">Selected Work</a>
+      <a href="../index.html#contact">Contact</a>
+
+      <span class="case-footer-divider" aria-hidden="true">|</span>
+
+	  <a href="../privacy.html">Privacy</a>
+
+	  <span class="case-footer-divider" aria-hidden="true">|</span>
+
+	  <!-- Analytics Information Tooltip -->
+	  <div class="case-footer-info group">
+
+		<button type="button" aria-label="Analytics information" aria-describedby="case-analytics-tooltip">
+		  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM9.1 12H6.9v-.9h.6V8.3h-.6v-.9h1.6v3.7h.6V12z"/></svg>
+		</button>
+	    <span
+		  id="case-analytics-tooltip"
+		  class="case-footer-tooltip"
+		  role="tooltip"
+	    >
+		  This site uses Google Analytics to understand
+		  usage patterns. See the Privacy page for details
+		  about analytics and your available choices.
+	    </span>
+
+	  </div>
+
+	  <span class="case-footer-divider" aria-hidden="true">|</span>
+
+	  <a href="../disclaimer.html">Disclaimer</a>
+
+      <a href="#top">Top ↑</a>
+
+    </nav>
+
+  </div>
+</footer>
+
+
+<!-- Google Analytics -->
+<script>
+  // GA4 Setup
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-5BD4LY1CJZ"; // Replace with GA4 ID
+  document.head.appendChild(gaScript);
+
+  gtag('js', new Date());
+  gtag('config', 'G-5BD4LY1CJZ', { 'anonymize_ip': true });
+</script>
+
+</body>
+</html>
