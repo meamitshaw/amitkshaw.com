@@ -3643,7 +3643,7 @@
 
   category: "Solution Architecture",
 
-  image: "",
+  image: "assets/notes/configuration-ownership-notes.jpg",
 
   tags: [
     "Configuration Management",
