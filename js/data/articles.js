@@ -2920,7 +2920,7 @@
   subtitle: "An architect’s perspective on business fit, processing complexity, and choosing the right receivables subledger.",
   description: "An architect’s perspective on choosing between SAP FI-CA and FI-AR, examining their accounting models, business fit, operational capabilities, integration needs, and lifecycle trade-offs to guide informed decisions rather than prescribe a universal winner.",
   category: "Finance",
-  image: "assets/decision/external-object-in-cross-catalog-mapping.jpg",
+  image: "assets/decision/FI-CA-vs-FI-AR.jpg",
   tags: [
     "SAP S/4HANA",
     "SAP FI-CA",
